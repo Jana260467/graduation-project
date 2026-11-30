@@ -1,3 +1,5 @@
+import os
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -30,10 +32,14 @@ def test_bench_writes_harness_results(server):
     assert res["subject"]["served_models"] == [MODEL_ID]
 
 
+@pytest.mark.skipif(os.name == "nt", reason="smoke_test.sh is a bash script for the Sparks/Linux; on Windows bash is WSL "
+                    "and cannot see Windows paths or the test server")
+@pytest.mark.skipif(not (shutil.which("bash") and shutil.which("curl")), reason="needs bash and curl")
 def test_smoke_test_script(server):
     script = Path(__file__).resolve().parents[1] / "smoke_test.sh"
-    out = subprocess.run(["bash", str(script)], env={"BASE": server, "MODEL": MODEL_ID, "PATH": "/usr/bin:/bin"},
-                         capture_output=True, text=True, check=True).stdout
+    env = {**os.environ, "BASE": server, "MODEL": MODEL_ID}
+    env.pop("VLLM_API_KEY", None)
+    out = subprocess.run(["bash", str(script)], env=env, capture_output=True, text=True, check=True).stdout
     assert out.count("HTTP 200") == 2
     assert MODEL_ID in out and "== done" in out
 
