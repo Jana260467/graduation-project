@@ -8,3 +8,4 @@ requires-python = ">=3.11"
 testpaths = ["tests", "eval/tests", "models/speech/tests", "platform/serving/tests", "platform/agent/tests"]
 pythonpath = ["contracts", "eval", "models/speech", "platform/serving", "platform/agent"]
 addopts = "-q"
+filterwarnings = ["ignore::jwt.warnings.InsecureKeyLengthWarning"]

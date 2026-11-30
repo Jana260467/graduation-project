@@ -36,7 +36,7 @@ python platform/serving/bench.py --base-url http://127.0.0.1:8000/v1 --model moc
 | `platform/serving/` | vLLM start script, smoke test, benchmark, mock server | Student 3 |
 | `platform/infra/`, `platform/agent/` | LiveKit dev server, agent LLM smoke test | Student 4 |
 | `docs/` | Charters, protocol, checklists, data inventory, IT agreement, paper notes | All |
-| `scripts/` | `create_issues.sh` (tracker), `check_all.sh` (same checks as CI) | Student 4 |
+| `scripts/` | `github_setup.sh` (collaborators, tracker, branch protection), `check_all.sh` (same checks as CI), `week1/` one-command scripts for each on-site day | Student 4 |
 
 ## Rules (from the Week 1 guide)
 - Done = runs on the Sparks, has a test or a measured number, works through the contracts, the other team has seen it work.

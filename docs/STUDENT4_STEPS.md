@@ -16,7 +16,8 @@
 - [ ] Replace the placeholders in [.github/CODEOWNERS](../.github/CODEOWNERS) with real usernames.
 - [ ] Add collaborators: `gh api -X PUT repos/OWNER/REPO/collaborators/USERNAME -f permission=push`
 - [ ] Branch protection on `main`: require a PR, 1 approval, **code-owner review**, CI status check `test`.
-- [ ] Run `./scripts/create_issues.sh` **once**; check labels Team 1 / Team 2 / Joint.
+- [x] Tracker issues and labels already created (re-running `./scripts/create_issues.sh` skips existing ones).
+- [ ] Put usernames in `scripts/github_usernames.txt`, run `./scripts/github_setup.sh` (collaborators + branch protection).
 - [ ] Push a test commit on a branch, open a PR → CI green tick.
 - [ ] Create the Team 1, Team 2 and Joint chat channels; send the repo link to everyone.
 - [ ] Review contract #5 (session record).

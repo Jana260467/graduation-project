@@ -36,3 +36,15 @@ def test_smoke_test_script(server):
                          capture_output=True, text=True, check=True).stdout
     assert out.count("HTTP 200") == 2
     assert MODEL_ID in out and "== done" in out
+
+
+def test_write_endpoints_fills_contract_3(server, tmp_path):
+    from write_endpoints import main as write_main
+    from validate import errors_for
+    import json as _json
+    out = tmp_path / "endpoints.json"
+    assert write_main(["--base-url", f"{server}/v1", "--out", str(out)]) == 0
+    doc = _json.loads(out.read_text(encoding="utf-8"))
+    assert errors_for(doc) == []
+    assert doc["services"][0]["served_model_name"] == MODEL_ID
+    assert doc["services"][0]["limits"]["max_context_tokens"] == 32768

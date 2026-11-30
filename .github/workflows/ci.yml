@@ -19,7 +19,7 @@ jobs:
       - name: Validate contracts
         run: python contracts/validate.py
       - name: Shell scripts parse
-        run: for f in platform/*/*.sh scripts/*.sh; do bash -n "$f"; done
+        run: for f in platform/*/*.sh scripts/*.sh scripts/week1/*.sh; do bash -n "$f"; done
       - name: Tests
         run: pytest
       - name: Eval harness runs on the sample export

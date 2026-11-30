@@ -1,5 +1,7 @@
 # DGX Spark setup checklist × 2 (Student 3)
 
+**Fast path:** `sudo ./platform/infra/spark_setup.sh spark-1` (and `spark-2`) does the base steps and writes `docs/spark-reports/<name>.md`.
+
 Done when `nvidia-smi` shows the GPU on **both** Sparks (exit item 8). Fill one column per machine as you go;
 paste command output into the "Evidence" lines. Never write passwords or tokens here.
 
