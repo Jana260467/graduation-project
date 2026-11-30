@@ -1,0 +1,11 @@
+[project]
+name = "ai-examiner"
+version = "0.1.0"
+description = "AI Examiner - Arabic voice oral examiner (graduation project)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "eval/tests", "models/speech/tests", "platform/serving/tests", "platform/agent/tests"]
+pythonpath = ["contracts", "eval", "models/speech", "platform/serving", "platform/agent"]
+addopts = "-q"
+filterwarnings = ["ignore::jwt.warnings.InsecureKeyLengthWarning"]

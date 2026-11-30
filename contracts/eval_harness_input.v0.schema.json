@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-examiner.local/contracts/eval_harness_input.v0.schema.json",
+  "title": "Contract #6 - Eval harness input v0",
+  "description": "One session export per file. Wraps a session record (#5) with the references the evaluation harness needs: reference transcripts (for WER), expert grades (for grade agreement) and the item set. Built from contract #5.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract", "version", "export_id", "exported_at", "session", "references"],
+  "properties": {
+    "contract": {"const": "eval_harness_input"},
+    "version": {"const": "0.1.0"},
+    "export_id": {"type": "string", "pattern": "^EXP-[0-9]{8}-[A-Z0-9]{6}$"},
+    "exported_at": {"type": "string", "format": "date-time"},
+    "split": {"enum": ["dev", "test", "pilot"], "default": "dev"},
+    "session": {"$ref": "session_record.v0.schema.json"},
+    "grades": {"type": "array", "items": {"$ref": "grade_record.v0.schema.json"}, "description": "System grades (contract #2) for this session"},
+    "references": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "transcripts": {
+          "type": "array",
+          "description": "Human reference transcript per student turn",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["turn_index", "text"],
+            "properties": {"turn_index": {"type": "integer", "minimum": 0}, "text": {"type": "string"}, "transcriber": {"type": "string"}}
+          }
+        },
+        "expert_grades": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["expert_ref", "item_id", "score", "max_score"],
+            "properties": {
+              "expert_ref": {"type": "string"},
+              "item_id": {"type": "string"},
+              "score": {"type": "number", "minimum": 0},
+              "max_score": {"type": "number", "exclusiveMinimum": 0}
+            }
+          }
+        }
+      }
+    }
+  }
+}

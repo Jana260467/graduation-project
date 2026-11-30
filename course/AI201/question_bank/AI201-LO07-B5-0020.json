@@ -1,0 +1,47 @@
+{
+  "contract": "question_item",
+  "version": "0.1.0",
+  "item_id": "AI201-LO07-B5-0020",
+  "course_id": "AI201",
+  "outcome": {
+    "outcome_id": "LO07",
+    "text": "Evaluate ethical risks of an AI system and propose mitigations"
+  },
+  "bloom_level": {
+    "level": 5,
+    "name": "evaluate"
+  },
+  "question": {
+    "ar": "نظام بيقبل طلبات قروض بنفس النسبة لكل المجموعات، لكن معدل الإيجابيات الصحيحة مختلف بينهم. هل النظام عادل؟ قيّم.",
+    "en": "A loan system has equal approval rates across groups but different true-positive rates. Is it fair? Evaluate."
+  },
+  "expected_answer_points": [
+    {
+      "point_id": "P1",
+      "text": "Satisfies demographic parity but not equal opportunity.",
+      "weight": 0.4,
+      "required": true
+    },
+    {
+      "point_id": "P2",
+      "text": "Fairness criteria can conflict; depends on chosen definition.",
+      "weight": 0.3,
+      "required": true
+    },
+    {
+      "point_id": "P3",
+      "text": "Justifies a choice with consequences for affected people.",
+      "weight": 0.3,
+      "required": false
+    }
+  ],
+  "source_passage": {
+    "document": "AI201 lecture notes – lectures/07-ai-ethics.md",
+    "location": "§7.2 Bias and fairness",
+    "text": "Demographic parity: equal positive-decision rates. Equal opportunity: equal true-positive rates. Fairness criteria can conflict."
+  },
+  "item_version": "0.1.0",
+  "status": "draft",
+  "author": "Team 1 (drafted for expert review)",
+  "created_at": "2026-11-30T00:00:00Z"
+}

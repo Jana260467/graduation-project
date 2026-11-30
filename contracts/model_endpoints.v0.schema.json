@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-examiner.local/contracts/model_endpoints.v0.schema.json",
+  "title": "Contract #3 - Model endpoints v0",
+  "description": "Registry of every model service in the system. Every model call goes through a service listed here (Team 2 owns it).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract", "version", "updated_at", "services"],
+  "properties": {
+    "contract": {"const": "model_endpoints"},
+    "version": {"const": "0.1.0"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "services": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["service", "kind", "spark", "address", "port", "base_url", "api", "model_name", "served_model_name", "limits", "health_path", "status"],
+        "properties": {
+          "service": {"type": "string", "pattern": "^[a-z][a-z0-9-]+$", "description": "Stable name callers use, e.g. interviewer-llm"},
+          "kind": {"enum": ["llm", "asr", "tts", "embedding"]},
+          "spark": {"enum": ["spark-1", "spark-2"]},
+          "address": {"type": "string", "description": "Fixed LAN address (from IT)"},
+          "port": {"type": "integer", "minimum": 1, "maximum": 65535},
+          "base_url": {"type": "string", "pattern": "^https?://"},
+          "api": {"enum": ["openai-chat", "openai-audio", "custom-http"]},
+          "model_name": {"type": "string", "description": "Hugging Face repo ID of the weights"},
+          "model_revision": {"type": "string"},
+          "served_model_name": {"type": "string", "description": "Value to put in the 'model' field of requests"},
+          "engine": {"type": "string", "description": "e.g. vllm 0.x or faster-whisper 1.x"},
+          "precision": {"type": "string", "description": "e.g. bf16, fp8, int8"},
+          "limits": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["max_context_tokens", "max_output_tokens", "max_concurrent_requests", "timeout_s"],
+            "properties": {
+              "max_context_tokens": {"type": "integer", "minimum": 1},
+              "max_output_tokens": {"type": "integer", "minimum": 1},
+              "max_concurrent_requests": {"type": "integer", "minimum": 1},
+              "timeout_s": {"type": "number", "exclusiveMinimum": 0},
+              "gpu_memory_utilization": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+            }
+          },
+          "health_path": {"type": "string", "pattern": "^/"},
+          "auth": {"enum": ["none", "bearer"], "default": "bearer"},
+          "status": {"enum": ["planned", "running", "down"]},
+          "owner": {"type": "string"}
+        }
+      }
+    }
+  }
+}

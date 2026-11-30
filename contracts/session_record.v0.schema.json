@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-examiner.local/contracts/session_record.v0.schema.json",
+  "title": "Contract #5 - Session record v0",
+  "description": "Everything the platform stores about one oral-exam session: who (pseudonymous), when, which versions, and every turn. Audio is referenced by an on-site storage key only; audio never goes into Git. Owned by Team 2 (Student 4).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract", "version", "session_id", "course_id", "student_ref", "consent", "started_at", "status", "versions", "turns"],
+  "properties": {
+    "contract": {"const": "session_record"},
+    "version": {"const": "0.1.0"},
+    "session_id": {"type": "string", "pattern": "^SES-[0-9]{8}-[A-Z0-9]{6}$"},
+    "course_id": {"type": "string", "pattern": "^[A-Z]{2,6}[0-9]{0,4}$"},
+    "student_ref": {"type": "string", "pattern": "^STU-[a-f0-9]{12}$", "description": "Pseudonymous ID (salted hash). Real names / student numbers are kept on site only."},
+    "consent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["recording", "research_use"],
+      "properties": {
+        "recording": {"type": "boolean"},
+        "research_use": {"type": "boolean"},
+        "form_ref": {"type": "string", "description": "On-site consent form reference, not the form itself"}
+      }
+    },
+    "started_at": {"type": "string", "format": "date-time"},
+    "ended_at": {"type": ["string", "null"], "format": "date-time"},
+    "status": {"enum": ["in_progress", "completed", "aborted", "technical_failure"]},
+    "room": {"type": "string", "description": "LiveKit room name"},
+    "versions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["asr_version", "interviewer_model", "platform_version"],
+      "properties": {
+        "asr_version": {"type": "string", "description": "Speech model name and version, from Student 2"},
+        "tts_version": {"type": "string"},
+        "interviewer_model": {"type": "string", "description": "served_model_name from contract #3"},
+        "interviewer_prompt_version": {"type": "string"},
+        "council_version": {"type": "string"},
+        "platform_version": {"type": "string"}
+      }
+    },
+    "item_ids": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z]{2,6}[0-9]{0,4}-LO[0-9]{2}-B[1-6]-[0-9]{4}$"}},
+    "turns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["turn_index", "speaker", "text", "start_ms", "end_ms"],
+        "properties": {
+          "turn_index": {"type": "integer", "minimum": 0},
+          "speaker": {"enum": ["examiner", "student"]},
+          "text": {"type": "string", "description": "Examiner utterance, or ASR transcript of the student"},
+          "start_ms": {"type": "integer", "minimum": 0},
+          "end_ms": {"type": "integer", "minimum": 0},
+          "item_id": {"type": ["string", "null"]},
+          "asr_confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+          "audio_ref": {"type": ["string", "null"], "description": "On-site storage key, e.g. onsite://audio/SES-.../t03.wav. Never a Git path."},
+          "turn_decision": {"type": ["object", "null"], "description": "Contract #1 object for examiner turns"},
+          "latency": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "asr_ms": {"type": "integer", "minimum": 0},
+              "llm_ttft_ms": {"type": "integer", "minimum": 0},
+              "tts_ms": {"type": "integer", "minimum": 0},
+              "end_to_end_ms": {"type": "integer", "minimum": 0}
+            }
+          }
+        }
+      }
+    },
+    "grade_ids": {"type": "array", "items": {"type": "string"}, "description": "Contract #2 records for this session"},
+    "retention_until": {"type": "string", "format": "date"}
+  }
+}

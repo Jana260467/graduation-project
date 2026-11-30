@@ -1,0 +1,41 @@
+{
+  "contract": "question_item",
+  "version": "0.1.0",
+  "item_id": "AI201-LO02-B2-0004",
+  "course_id": "AI201",
+  "outcome": {
+    "outcome_id": "LO02",
+    "text": "Formulate problems as state-space search and apply uninformed search (BFS, DFS, UCS, IDS)"
+  },
+  "bloom_level": {
+    "level": 2,
+    "name": "understand"
+  },
+  "question": {
+    "ar": "ليه بنعتبر البحث بالعمق أولًا (DFS) غير كامل؟",
+    "en": "Why is depth-first search not complete?"
+  },
+  "expected_answer_points": [
+    {
+      "point_id": "P1",
+      "text": "It can follow an infinite path or loop forever without reaching the goal.",
+      "weight": 0.6,
+      "required": true
+    },
+    {
+      "point_id": "P2",
+      "text": "Completeness holds only in finite spaces with repeated-state checking.",
+      "weight": 0.4,
+      "required": false
+    }
+  ],
+  "source_passage": {
+    "document": "AI201 lecture notes – lectures/02-uninformed-search.md",
+    "location": "§2.3 Algorithms",
+    "text": "Depth-first (DFS): LIFO stack; complete: No (infinite paths/loops); optimal: No; space O(bm)."
+  },
+  "item_version": "0.1.0",
+  "status": "draft",
+  "author": "Team 1 (drafted for expert review)",
+  "created_at": "2026-11-30T00:00:00Z"
+}

@@ -1,0 +1,47 @@
+{
+  "contract": "question_item",
+  "version": "0.1.0",
+  "item_id": "AI201-LO04-B3-0011",
+  "course_id": "AI201",
+  "outcome": {
+    "outcome_id": "LO04",
+    "text": "Apply probability, Bayes' rule and naive Bayes to reason under uncertainty"
+  },
+  "bloom_level": {
+    "level": 3,
+    "name": "apply"
+  },
+  "question": {
+    "ar": "مرض نسبته 1% والاختبار بيكشفه 90% وبيدي إيجابي كاذب 5%. شخص نتيجته إيجابية: احتمال إنه مريض كام تقريبًا؟",
+    "en": "Disease 1%, sensitivity 90%, false positive 5%. Positive test: probability of disease?"
+  },
+  "expected_answer_points": [
+    {
+      "point_id": "P1",
+      "text": "Uses Bayes: 0.9×0.01 / (0.9×0.01 + 0.05×0.99).",
+      "weight": 0.5,
+      "required": true
+    },
+    {
+      "point_id": "P2",
+      "text": "≈ 0.15 (15%).",
+      "weight": 0.3,
+      "required": true
+    },
+    {
+      "point_id": "P3",
+      "text": "Explains the low prior dominates (base-rate fallacy).",
+      "weight": 0.2,
+      "required": false
+    }
+  ],
+  "source_passage": {
+    "document": "AI201 lecture notes – lectures/04-uncertainty-bayes.md",
+    "location": "§4.3 Bayes' rule – worked example",
+    "text": "P(D | +) = 0.9 × 0.01 / (0.9 × 0.01 + 0.05 × 0.99) = 0.009 / 0.0585 ≈ 0.154."
+  },
+  "item_version": "0.1.0",
+  "status": "draft",
+  "author": "Team 1 (drafted for expert review)",
+  "created_at": "2026-11-30T00:00:00Z"
+}

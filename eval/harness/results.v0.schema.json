@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-examiner.local/eval/harness_results.v0.schema.json",
+  "title": "Harness results v0",
+  "description": "Common results format for every measured number in the project (eval runs, Arabic quality check, speech smoke test, serving numbers).",
+  "type": "object",
+  "required": ["format", "version", "run_id", "created_at", "component", "subject", "metrics", "items"],
+  "properties": {
+    "format": {"const": "harness_results"},
+    "version": {"const": "0.1.0"},
+    "run_id": {"type": "string"},
+    "created_at": {"type": "string"},
+    "component": {"enum": ["eval_harness", "arabic_quality_check", "speech_smoke_test", "serving_benchmark", "agent_smoke_test"]},
+    "subject": {"type": "object", "description": "What was measured, e.g. {model_id, endpoint} or {asr_model}"},
+    "environment": {"type": "object", "description": "Where it ran, e.g. {host: spark-1, gpu, versions}"},
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "value"],
+        "properties": {"name": {"type": "string"}, "value": {}, "unit": {"type": "string"}}
+      }
+    },
+    "items": {"type": "array", "items": {"type": "object"}, "description": "Per-item details (per clip, per prompt, per session)"},
+    "notes": {"type": "string"}
+  }
+}

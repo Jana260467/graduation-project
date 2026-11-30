@@ -1,0 +1,43 @@
+{
+  "contract": "model_endpoints",
+  "version": "0.1.0",
+  "updated_at": "2027-01-05T12:00:00Z",
+  "services": [
+    {
+      "service": "interviewer-llm",
+      "kind": "llm",
+      "spark": "spark-1",
+      "address": "10.0.0.11",
+      "port": 8000,
+      "base_url": "http://10.0.0.11:8000/v1",
+      "api": "openai-chat",
+      "model_name": "Qwen/Qwen3-32B",
+      "served_model_name": "Qwen/Qwen3-32B",
+      "engine": "vllm",
+      "precision": "bf16",
+      "limits": {"max_context_tokens": 32768, "max_output_tokens": 1024, "max_concurrent_requests": 8, "timeout_s": 60, "gpu_memory_utilization": 0.8},
+      "health_path": "/health",
+      "auth": "bearer",
+      "status": "running",
+      "owner": "Student 3 (Team 2 lead)"
+    },
+    {
+      "service": "speech-asr",
+      "kind": "asr",
+      "spark": "spark-2",
+      "address": "10.0.0.12",
+      "port": 9000,
+      "base_url": "http://10.0.0.12:9000",
+      "api": "custom-http",
+      "model_name": "Systran/faster-whisper-large-v3",
+      "served_model_name": "large-v3",
+      "engine": "faster-whisper",
+      "precision": "int8",
+      "limits": {"max_context_tokens": 448, "max_output_tokens": 448, "max_concurrent_requests": 2, "timeout_s": 120},
+      "health_path": "/health",
+      "auth": "none",
+      "status": "planned",
+      "owner": "Student 2 (Team 1)"
+    }
+  ]
+}

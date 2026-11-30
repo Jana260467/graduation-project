@@ -1,0 +1,47 @@
+{
+  "contract": "question_item",
+  "version": "0.1.0",
+  "item_id": "AI201-LO06-B4-0018",
+  "course_id": "AI201",
+  "outcome": {
+    "outcome_id": "LO06",
+    "text": "Explain how neural networks learn (perceptron, activation, loss, gradient descent, back-propagation)"
+  },
+  "bloom_level": {
+    "level": 4,
+    "name": "analyze"
+  },
+  "question": {
+    "ar": "خسارة التدريب بتقل لكن خسارة التحقق بدأت تزيد بعد الحقبة العاشرة. حلّل اللي بيحصل واقترح حلين.",
+    "en": "Training loss falls but validation loss rises after epoch 10. Analyse and propose two remedies."
+  },
+  "expected_answer_points": [
+    {
+      "point_id": "P1",
+      "text": "Diagnoses over-fitting.",
+      "weight": 0.4,
+      "required": true
+    },
+    {
+      "point_id": "P2",
+      "text": "Remedy 1, e.g. early stopping.",
+      "weight": 0.3,
+      "required": true
+    },
+    {
+      "point_id": "P3",
+      "text": "Remedy 2, e.g. dropout, weight decay, more data.",
+      "weight": 0.3,
+      "required": true
+    }
+  ],
+  "source_passage": {
+    "document": "AI201 lecture notes – lectures/06-neural-networks.md",
+    "location": "§6.5 Training in practice",
+    "text": "Validation loss rising while training loss falls = over-fitting → early stopping, dropout, weight decay, more data."
+  },
+  "item_version": "0.1.0",
+  "status": "draft",
+  "author": "Team 1 (drafted for expert review)",
+  "created_at": "2026-11-30T00:00:00Z"
+}

@@ -1,0 +1,6 @@
+# GitHub usernames of the four students and the tech lead (copy to github_usernames.txt)
+# student1-username
+# student2-username
+# student3-username
+# student4-username
+# tech-lead-username

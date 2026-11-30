@@ -1,0 +1,84 @@
+{
+  "contract": "grade_record",
+  "version": "0.1.0",
+  "grade_id": "GRD-20270105-A1B2C3-01",
+  "session_id": "SES-20270105-A1B2C3",
+  "scope": "item",
+  "item_id": "AI201-LO03-B4-0009",
+  "rubric_id": "AI201-ORAL-RUBRIC-v0",
+  "criteria": [
+    {
+      "criterion_id": "C1",
+      "name": "Correctness",
+      "score": 4,
+      "max_score": 4,
+      "rationale": "Both admissible and dominance stated.",
+      "evidence_quotes": [
+        {
+          "turn_index": 2,
+          "quote": "مانهاتن دايما اكبر من او تساوي عدد البلاطات الغلط وكلهم مقبولين"
+        }
+      ]
+    },
+    {
+      "criterion_id": "C2",
+      "name": "Reasoning and justification",
+      "score": 3,
+      "max_score": 4,
+      "rationale": "Effect on expansions only after follow-up.",
+      "evidence_quotes": [
+        {
+          "turn_index": 4,
+          "quote": "بيوسع عقد أقل لان التقدير أقرب للتكلفة الحقيقية"
+        }
+      ]
+    },
+    {
+      "criterion_id": "C3",
+      "name": "Concepts and terminology",
+      "score": 3,
+      "max_score": 4,
+      "rationale": "Correct terms.",
+      "evidence_quotes": [
+        {
+          "turn_index": 2,
+          "quote": "وكلهم مقبولين"
+        }
+      ]
+    },
+    {
+      "criterion_id": "C4",
+      "name": "Communication",
+      "score": 3,
+      "max_score": 4,
+      "rationale": "Clear.",
+      "evidence_quotes": []
+    }
+  ],
+  "total": {
+    "score": 13,
+    "max_score": 16
+  },
+  "confidence": 0.82,
+  "flags": [],
+  "council": {
+    "council_version": "council-0.1",
+    "members": [
+      {
+        "role": "chair",
+        "model_id": "Qwen/Qwen3-32B",
+        "initial_total": 13,
+        "final_total": 13
+      },
+      {
+        "role": "member",
+        "model_id": "google/gemma-3-27b-it",
+        "initial_total": 14,
+        "final_total": 13
+      }
+    ],
+    "deliberation_rounds": 1
+  },
+  "human_review": null,
+  "graded_at": "2027-01-05T11:05:00Z"
+}

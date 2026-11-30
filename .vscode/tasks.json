@@ -1,0 +1,51 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Setup: create venv and install",
+      "type": "shell",
+      "command": "python -m venv .venv && .venv/bin/pip install -r requirements.txt",
+      "windows": {"command": "py -3 -m venv .venv; .venv\\Scripts\\pip install -r requirements.txt"},
+      "problemMatcher": []
+    },
+    {
+      "label": "Test: run all tests",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} -m pytest",
+      "group": {"kind": "test", "isDefault": true},
+      "problemMatcher": []
+    },
+    {
+      "label": "Contracts: validate examples",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} contracts/validate.py",
+      "problemMatcher": []
+    },
+    {
+      "label": "Eval: run harness on samples",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} -m harness.run --input sample_exports --output results/local-run.json",
+      "options": {"cwd": "${workspaceFolder}/eval"},
+      "problemMatcher": []
+    },
+    {
+      "label": "Mock vLLM: start on :8000",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} platform/serving/mock_vllm.py --port 8000",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Agent: llm_smoke against mock",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} platform/agent/llm_smoke.py --base-url http://127.0.0.1:8000/v1 --model mock/arabic-examiner",
+      "problemMatcher": []
+    },
+    {
+      "label": "Serving: bench against mock",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} platform/serving/bench.py --base-url http://127.0.0.1:8000/v1 --model mock/arabic-examiner --runs 3 --out eval/results/serving-mock.json",
+      "problemMatcher": []
+    }
+  ]
+}

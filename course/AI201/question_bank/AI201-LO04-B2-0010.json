@@ -1,0 +1,41 @@
+{
+  "contract": "question_item",
+  "version": "0.1.0",
+  "item_id": "AI201-LO04-B2-0010",
+  "course_id": "AI201",
+  "outcome": {
+    "outcome_id": "LO04",
+    "text": "Apply probability, Bayes' rule and naive Bayes to reason under uncertainty"
+  },
+  "bloom_level": {
+    "level": 2,
+    "name": "understand"
+  },
+  "question": {
+    "ar": "اشرح بكلامك الفرق بين الاحتمال القبلي والاحتمال البعدي في قاعدة بايز.",
+    "en": "Explain the difference between prior and posterior in Bayes' rule."
+  },
+  "expected_answer_points": [
+    {
+      "point_id": "P1",
+      "text": "Prior = belief in the cause before seeing evidence.",
+      "weight": 0.5,
+      "required": true
+    },
+    {
+      "point_id": "P2",
+      "text": "Posterior = belief after the evidence, P(cause|effect).",
+      "weight": 0.5,
+      "required": true
+    }
+  ],
+  "source_passage": {
+    "document": "AI201 lecture notes – lectures/04-uncertainty-bayes.md",
+    "location": "§4.3 Bayes' rule",
+    "text": "P(cause) = prior, P(effect | cause) = likelihood, P(cause | effect) = posterior."
+  },
+  "item_version": "0.1.0",
+  "status": "draft",
+  "author": "Team 1 (drafted for expert review)",
+  "created_at": "2026-11-30T00:00:00Z"
+}
