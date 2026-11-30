@@ -1,0 +1,47 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Contracts: validate",
+      "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/contracts/validate.py",
+      "cwd": "${workspaceFolder}", "console": "integratedTerminal"
+    },
+    {
+      "name": "Eval harness: samples",
+      "type": "debugpy", "request": "launch",
+      "module": "harness.run",
+      "args": ["--input", "sample_exports", "--output", "results/debug-run.json"],
+      "cwd": "${workspaceFolder}/eval", "console": "integratedTerminal"
+    },
+    {
+      "name": "Mock vLLM server",
+      "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/platform/serving/mock_vllm.py",
+      "args": ["--port", "8000"], "console": "integratedTerminal"
+    },
+    {
+      "name": "Agent: llm_smoke (mock)",
+      "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/platform/agent/llm_smoke.py",
+      "args": ["--base-url", "http://127.0.0.1:8000/v1", "--model", "mock/arabic-examiner"],
+      "cwd": "${workspaceFolder}", "console": "integratedTerminal"
+    },
+    {
+      "name": "Speech: smoke test (rehearsal clip)",
+      "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/models/speech/smoke_test.py",
+      "args": ["--clips", "${workspaceFolder}/.local-clips", "--model", "tiny", "--out", "eval/results/speech-rehearsal.json"],
+      "cwd": "${workspaceFolder}", "console": "integratedTerminal"
+    },
+    {
+      "name": "Pytest: current file",
+      "type": "debugpy", "request": "launch",
+      "module": "pytest", "args": ["${file}"],
+      "cwd": "${workspaceFolder}", "console": "integratedTerminal"
+    }
+  ],
+  "compounds": [
+    {"name": "Mock vLLM + llm_smoke", "configurations": ["Mock vLLM server", "Agent: llm_smoke (mock)"]}
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "contract": "eval_harness_input",
+  "version": "0.1.0",
+  "export_id": "EXP-20270106-A1B2C3",
+  "exported_at": "2027-01-06T09:00:00Z",
+  "split": "dev",
+  "session": {
+    "contract": "session_record",
+    "version": "0.1.0",
+    "session_id": "SES-20270105-A1B2C3",
+    "course_id": "AI201",
+    "student_ref": "STU-3f9a1c0b7d2e",
+    "consent": {
+      "recording": true,
+      "research_use": false,
+      "form_ref": "CONSENT-2027-0012"
+    },
+    "started_at": "2027-01-05T10:40:00Z",
+    "ended_at": "2027-01-05T10:58:30Z",
+    "status": "completed",
+    "room": "exam-SES-20270105-A1B2C3",
+    "versions": {
+      "asr_version": "faster-whisper-large-v3@1.1.0-int8",
+      "interviewer_model": "Qwen/Qwen3-32B",
+      "interviewer_prompt_version": "interviewer-prompt-0.1",
+      "council_version": "council-0.1",
+      "platform_version": "0.1.0"
+    },
+    "item_ids": [
+      "AI201-LO03-B4-0009"
+    ],
+    "turns": [
+      {
+        "turn_index": 0,
+        "speaker": "examiner",
+        "text": "أهلًا بيك. هنبدأ بسؤال عن البحث الاستدلالي.",
+        "start_ms": 0,
+        "end_ms": 3200,
+        "item_id": null,
+        "audio_ref": null
+      },
+      {
+        "turn_index": 1,
+        "speaker": "examiner",
+        "text": "في اللغز الثماني، ليه مجموع مسافات مانهاتن أفضل من عدد البلاطات في غير مكانها؟",
+        "start_ms": 3500,
+        "end_ms": 11000,
+        "item_id": "AI201-LO03-B4-0009",
+        "audio_ref": null
+      },
+      {
+        "turn_index": 2,
+        "speaker": "student",
+        "text": "مانهاتن دايما اكبر من او تساوي عدد البلاطات الغلط وكلهم مقبولين",
+        "start_ms": 12500,
+        "end_ms": 19800,
+        "item_id": "AI201-LO03-B4-0009",
+        "asr_confidence": 0.88,
+        "audio_ref": "onsite://audio/SES-20270105-A1B2C3/t02.wav",
+        "latency": {
+          "asr_ms": 420
+        }
+      },
+      {
+        "turn_index": 3,
+        "speaker": "examiner",
+        "text": "كلامك صح إن الاتنين مقبولين. طيب ده بيأثر إزاي على عدد العقد اللي A* بيوسّعها؟",
+        "start_ms": 20900,
+        "end_ms": 26800,
+        "item_id": "AI201-LO03-B4-0009",
+        "audio_ref": null,
+        "latency": {
+          "llm_ttft_ms": 310,
+          "tts_ms": 280,
+          "end_to_end_ms": 1100
+        }
+      },
+      {
+        "turn_index": 4,
+        "speaker": "student",
+        "text": "بيوسع عقد أقل لان التقدير أقرب للتكلفة الحقيقية",
+        "start_ms": 28000,
+        "end_ms": 34500,
+        "item_id": "AI201-LO03-B4-0009",
+        "asr_confidence": 0.91,
+        "audio_ref": "onsite://audio/SES-20270105-A1B2C3/t04.wav",
+        "latency": {
+          "asr_ms": 390
+        }
+      }
+    ],
+    "grade_ids": [
+      "GRD-20270105-A1B2C3-01"
+    ],
+    "retention_until": "2027-07-31"
+  },
+  "grades": [
+    {
+      "contract": "grade_record",
+      "version": "0.1.0",
+      "grade_id": "GRD-20270105-A1B2C3-01",
+      "session_id": "SES-20270105-A1B2C3",
+      "scope": "item",
+      "item_id": "AI201-LO03-B4-0009",
+      "rubric_id": "AI201-ORAL-RUBRIC-v0",
+      "criteria": [
+        {
+          "criterion_id": "C1",
+          "name": "Correctness",
+          "score": 4,
+          "max_score": 4,
+          "rationale": "Both admissible and dominance stated.",
+          "evidence_quotes": [
+            {
+              "turn_index": 2,
+              "quote": "مانهاتن دايما اكبر من او تساوي عدد البلاطات الغلط وكلهم مقبولين"
+            }
+          ]
+        },
+        {
+          "criterion_id": "C2",
+          "name": "Reasoning and justification",
+          "score": 3,
+          "max_score": 4,
+          "rationale": "Effect on expansions only after follow-up.",
+          "evidence_quotes": [
+            {
+              "turn_index": 4,
+              "quote": "بيوسع عقد أقل لان التقدير أقرب للتكلفة الحقيقية"
+            }
+          ]
+        },
+        {
+          "criterion_id": "C3",
+          "name": "Concepts and terminology",
+          "score": 3,
+          "max_score": 4,
+          "rationale": "Correct terms.",
+          "evidence_quotes": [
+            {
+              "turn_index": 2,
+              "quote": "وكلهم مقبولين"
+            }
+          ]
+        },
+        {
+          "criterion_id": "C4",
+          "name": "Communication",
+          "score": 3,
+          "max_score": 4,
+          "rationale": "Clear.",
+          "evidence_quotes": []
+        }
+      ],
+      "total": {
+        "score": 13,
+        "max_score": 16
+      },
+      "confidence": 0.82,
+      "flags": [],
+      "council": {
+        "council_version": "council-0.1",
+        "members": [
+          {
+            "role": "chair",
+            "model_id": "Qwen/Qwen3-32B",
+            "initial_total": 13,
+            "final_total": 13
+          },
+          {
+            "role": "member",
+            "model_id": "google/gemma-3-27b-it",
+            "initial_total": 14,
+            "final_total": 13
+          }
+        ],
+        "deliberation_rounds": 1
+      },
+      "human_review": null,
+      "graded_at": "2027-01-05T11:05:00Z"
+    }
+  ],
+  "references": {
+    "transcripts": [
+      {
+        "turn_index": 2,
+        "text": "مانهاتن دايمًا أكبر من أو تساوي عدد البلاطات الغلط وكلهم مقبولين",
+        "transcriber": "T1"
+      },
+      {
+        "turn_index": 4,
+        "text": "بيوسّع عقد أقل لأن التقدير بتاعها أقرب للتكلفة الحقيقية",
+        "transcriber": "T1"
+      }
+    ],
+    "expert_grades": [
+      {
+        "expert_ref": "EXPERT-A",
+        "item_id": "AI201-LO03-B4-0009",
+        "score": 13,
+        "max_score": 16
+      },
+      {
+        "expert_ref": "EXPERT-B",
+        "item_id": "AI201-LO03-B4-0009",
+        "score": 12,
+        "max_score": 16
+      }
+    ]
+  }
+}

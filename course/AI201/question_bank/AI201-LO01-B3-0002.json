@@ -1,0 +1,53 @@
+{
+  "contract": "question_item",
+  "version": "0.1.0",
+  "item_id": "AI201-LO01-B3-0002",
+  "course_id": "AI201",
+  "outcome": {
+    "outcome_id": "LO01",
+    "text": "Describe intelligent agents with PEAS and classify task environments"
+  },
+  "bloom_level": {
+    "level": 3,
+    "name": "apply"
+  },
+  "question": {
+    "ar": "اكتب توصيف PEAS لمساعد ذكي بيرد على أسئلة الطلاب على موقع الكلية.",
+    "en": "Write the PEAS description of a smart assistant answering students' questions on the faculty website."
+  },
+  "expected_answer_points": [
+    {
+      "point_id": "P1",
+      "text": "Performance: correct, fast, polite answers, student satisfaction.",
+      "weight": 0.25,
+      "required": true
+    },
+    {
+      "point_id": "P2",
+      "text": "Environment: website, students, faculty information.",
+      "weight": 0.25,
+      "required": true
+    },
+    {
+      "point_id": "P3",
+      "text": "Actuators: text/voice replies, links.",
+      "weight": 0.25,
+      "required": true
+    },
+    {
+      "point_id": "P4",
+      "text": "Sensors: typed or spoken questions.",
+      "weight": 0.25,
+      "required": true
+    }
+  ],
+  "source_passage": {
+    "document": "AI201 lecture notes – lectures/01-intelligent-agents.md",
+    "location": "§1.3 PEAS",
+    "text": "To design an agent, first specify the task environment with PEAS: Performance measure, Environment, Actuators, Sensors."
+  },
+  "item_version": "0.1.0",
+  "status": "draft",
+  "author": "Team 1 (drafted for expert review)",
+  "created_at": "2026-11-30T00:00:00Z"
+}

@@ -1,0 +1,2 @@
+# Only on the machine that runs the speech smoke test (Spark 2 / a laptop)
+faster-whisper>=1.0

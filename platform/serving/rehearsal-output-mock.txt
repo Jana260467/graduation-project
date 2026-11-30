@@ -1,0 +1,14 @@
+# REHEARSAL against platform/serving/mock_vllm.py on a laptop — NOT Spark 1. Replace with the real run on Tue 5 Jan.
+== 2026-11-30T16:33:36+00:00  from vm  to http://127.0.0.1:8011
+
+== 1/3  GET /health
+HTTP 200  time 0.001173s
+
+== 2/3  GET /v1/models
+{"object": "list", "data": [{"id": "mock/arabic-examiner", "object": "model", "max_model_len": 32768}]}
+
+== 3/3  POST /v1/chat/completions
+{"id": "cmpl-mock", "object": "chat.completion", "model": "mock/arabic-examiner", "choices": [{"index": 0, "message": {"role": "assistant", "content": "أهلًا بيك! خلينا نبدأ بسؤال: إمتى يكون بحث A* بيلاقي أقصر مسار؟"}, "finish_reason": "stop"}], "usage": {"prompt_tokens": 20, "completion_tokens": 12, "total_tokens": 32}}
+HTTP 200  time 0.000545s
+
+== done

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-examiner.local/contracts/turn_decision.v0.schema.json",
+  "title": "Contract #1 - Turn decision v0",
+  "description": "What the AI interviewer decides to do on one turn of an oral exam, and what it says. Produced by the interviewer (Team 1), consumed by the voice agent (Team 2) and stored in the session record (#5).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract", "version", "session_id", "turn_index", "action", "utterance", "language", "decided_at", "model"],
+  "properties": {
+    "contract": {"const": "turn_decision"},
+    "version": {"const": "0.1.0"},
+    "session_id": {"type": "string", "pattern": "^SES-[0-9]{8}-[A-Z0-9]{6}$", "description": "Session ID, e.g. SES-20270105-A1B2C3"},
+    "turn_index": {"type": "integer", "minimum": 0, "description": "0-based index of the examiner turn inside the session"},
+    "action": {
+      "type": "string",
+      "enum": ["greet", "ask_question", "follow_up", "clarify", "repeat", "encourage", "move_on", "end_session"],
+      "description": "The single action the examiner takes on this turn. Exactly one question per turn (no question stacking)."
+    },
+    "item_id": {"type": ["string", "null"], "pattern": "^[A-Z]{2,6}[0-9]{0,4}-LO[0-9]{2}-B[1-6]-[0-9]{4}$", "description": "Question item (#4) this turn is about; null for greet / end_session"},
+    "bloom_level": {"type": ["integer", "null"], "minimum": 1, "maximum": 6, "description": "Target Bloom level of the question asked (1 remember ... 6 create)"},
+    "utterance": {"type": "string", "minLength": 1, "maxLength": 1200, "description": "Exact text the voice agent will speak (Arabic)"},
+    "language": {"type": "string", "enum": ["ar", "ar-EG", "en"]},
+    "reason": {"type": "string", "maxLength": 1000, "description": "Short internal reason for the decision (never spoken)"},
+    "evidence_turn_indexes": {"type": "array", "items": {"type": "integer", "minimum": 0}, "uniqueItems": true, "description": "Student turns the decision is based on"},
+    "time_remaining_s": {"type": "integer", "minimum": 0},
+    "questions_asked_so_far": {"type": "integer", "minimum": 0},
+    "decided_at": {"type": "string", "format": "date-time"},
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_id", "endpoint"],
+      "properties": {
+        "model_id": {"type": "string", "description": "Model ID as served by vLLM (see contract #3)"},
+        "endpoint": {"type": "string", "description": "Service name from contract #3, e.g. interviewer-llm"},
+        "prompt_version": {"type": "string"},
+        "latency_ms": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

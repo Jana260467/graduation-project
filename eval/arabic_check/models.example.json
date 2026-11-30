@@ -1,0 +1,8 @@
+{
+  "_comment": "Copy to models.json and fill in from Student 3 (contract #3). base_url ends in /v1.",
+  "models": [
+    {"label": "qwen3-32b", "base_url": "http://SPARK1_ADDRESS:8000/v1", "model_id": "Qwen/Qwen3-32B"},
+    {"label": "gemma3-27b", "base_url": "http://SPARK1_ADDRESS:8000/v1", "model_id": "google/gemma-3-27b-it"},
+    {"label": "jais-30b", "base_url": "http://SPARK1_ADDRESS:8000/v1", "model_id": "inceptionai/jais-family-30b-16k-chat"}
+  ]
+}

@@ -1,0 +1,7 @@
+# REHEARSAL against the mock server — NOT Spark 1.
+llm_smoke  2026-11-30T16:33:36+00:00  host=vm
+endpoint   http://127.0.0.1:8011/v1  model=mock/arabic-examiner
+reply      أهلًا بيك! خلينا نبدأ بسؤال: إمتى يكون بحث A* بيلاقي أقصر مسار؟
+TTFT       18 ms
+speed      236.2 tokens/s  (12 tokens in 0.07 s)
+OK

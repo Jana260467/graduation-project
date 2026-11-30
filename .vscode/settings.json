@@ -1,0 +1,13 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestArgs": [],
+  "python.analysis.extraPaths": ["contracts", "eval", "models/speech", "platform/serving", "platform/agent"],
+  "python.envFile": "${workspaceFolder}/.env",
+  "files.encoding": "utf8",
+  "files.eol": "\n",
+  "files.exclude": {"**/__pycache__": true, "**/.pytest_cache": true},
+  "[json]": {"editor.tabSize": 2},
+  "[markdown]": {"editor.wordWrap": "on"}
+}

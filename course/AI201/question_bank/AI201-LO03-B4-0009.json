@@ -1,0 +1,47 @@
+{
+  "contract": "question_item",
+  "version": "0.1.0",
+  "item_id": "AI201-LO03-B4-0009",
+  "course_id": "AI201",
+  "outcome": {
+    "outcome_id": "LO03",
+    "text": "Apply informed search (greedy best-first, A*) and analyse heuristics for admissibility and consistency"
+  },
+  "bloom_level": {
+    "level": 4,
+    "name": "analyze"
+  },
+  "question": {
+    "ar": "في اللغز الثماني، ليه مجموع مسافات مانهاتن أفضل من عدد البلاطات في غير مكانها؟",
+    "en": "In the 8-puzzle, why is the sum of Manhattan distances better than the number of misplaced tiles?"
+  },
+  "expected_answer_points": [
+    {
+      "point_id": "P1",
+      "text": "Both admissible (relaxed problems).",
+      "weight": 0.3,
+      "required": true
+    },
+    {
+      "point_id": "P2",
+      "text": "h2 ≥ h1 for every node: h2 dominates h1.",
+      "weight": 0.4,
+      "required": true
+    },
+    {
+      "point_id": "P3",
+      "text": "Dominating heuristic expands fewer nodes (e.g. 73 vs 227).",
+      "weight": 0.3,
+      "required": false
+    }
+  ],
+  "source_passage": {
+    "document": "AI201 lecture notes – lectures/03-informed-search.md",
+    "location": "§3.4 Designing heuristics",
+    "text": "h₂(n) ≥ h₁(n) for all n, so h₂ dominates h₁ and A* with h₂ never expands more nodes."
+  },
+  "item_version": "0.1.0",
+  "status": "draft",
+  "author": "Team 1 (drafted for expert review)",
+  "created_at": "2026-11-30T00:00:00Z"
+}

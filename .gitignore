@@ -1,0 +1,39 @@
+# --- Never commit audio or personal data (Week 1 rule) ---
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.webm
+data/
+clips/
+recordings/
+consent/
+**/metadata.csv
+!docs/**/metadata.example.csv
+
+# Secrets
+.env
+*.token
+hf_token*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Editors / OS
+.DS_Store
+.idea/
+
+# Local rehearsal clips
+.local-clips/
+eval/results/local-*.json
+eval/results/debug-*.json
+eval/results/ci-*.json

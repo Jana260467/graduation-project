@@ -1,4 +1,44 @@
 # AI Examiner
 
-Graduation project: an Arabic voice AI oral examiner.
-Work arrives through pull requests.
+An Arabic voice AI oral examiner, piloted on **AI201 – Introduction to Artificial Intelligence**.
+The examiner asks one question per turn by voice (Arabic, MSA or Egyptian), listens to the student, and a grading
+council scores the answers with a rubric. Everything runs on two on-site NVIDIA DGX Sparks.
+
+**Week 1 (3–6 Jan 2027):** every deliverable, where it lives and what is still to do on site →
+[docs/week1-deliverables.md](docs/week1-deliverables.md).
+
+## Quick start (VS Code, Windows / macOS / Linux)
+```bash
+git clone https://github.com/Jana260467/graduation-project.git && cd graduation-project
+python -m venv .venv
+# Windows: .venv\Scripts\activate      macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+pytest                                   # all tests should pass
+python contracts/validate.py             # 6/6 contracts valid
+```
+Open the folder in VS Code (`code .`): tests appear in the Testing panel, and **Run and Debug** has ready-made
+configurations (contracts, eval harness, mock vLLM + agent, speech rehearsal). Details: [.vscode/README.md](.vscode/README.md).
+
+Try the whole serving path without a Spark:
+```bash
+python platform/serving/mock_vllm.py --port 8000          # terminal 1: fake vLLM
+python platform/agent/llm_smoke.py --model mock/arabic-examiner              # terminal 2
+python platform/serving/bench.py --base-url http://127.0.0.1:8000/v1 --model mock/arabic-examiner --runs 3
+```
+
+## Repository layout
+| Folder | What | Owner |
+|---|---|---|
+| `contracts/` | The six interface contracts (JSON Schema + example each) and `validate.py` | Tech lead (drafts: Students 1–4) |
+| `course/AI201/` | Pilot course: syllabus, learning outcomes, 7 lecture units, 21-item question bank, rubric | Team 1 + experts |
+| `eval/` | Evaluation harness, Arabic quality check kit, results files | Student 1 (WER: Student 2) |
+| `models/speech/` | Speech smoke test (faster-whisper + WER) | Student 2 |
+| `platform/serving/` | vLLM start script, smoke test, benchmark, mock server | Student 3 |
+| `platform/infra/`, `platform/agent/` | LiveKit dev server, agent LLM smoke test | Student 4 |
+| `docs/` | Charters, protocol, checklists, data inventory, IT agreement, paper notes | All |
+| `scripts/` | `create_issues.sh` (tracker), `check_all.sh` (same checks as CI) | Student 4 |
+
+## Rules (from the Week 1 guide)
+- Done = runs on the Sparks, has a test or a measured number, works through the contracts, the other team has seen it work.
+- All work through pull requests. **Audio and personal data never go into Git** (`.gitignore` + a test enforce this).
+- Contract changes go through the tech lead only.

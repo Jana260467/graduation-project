@@ -1,0 +1,19 @@
+# Code owners (Student 4 fills in real GitHub usernames on Monday 4 Jan).
+# Replace each placeholder team/user below; a PR touching a path needs a review from its owner.
+# Until the usernames are collected, the repository owner reviews everything.
+
+*                       @Jana260467
+
+# Contracts change only through the tech lead
+# /contracts/           @TECH_LEAD_USERNAME
+# Team 1 – Student 1: interviewer, questions, evaluation
+# /eval/                @STUDENT1_USERNAME
+# /course/              @STUDENT1_USERNAME
+# Team 1 – Student 2: speech and grading
+# /models/speech/       @STUDENT2_USERNAME
+# Team 2 – Student 3: hardware and model serving
+# /platform/serving/    @STUDENT3_USERNAME
+# Team 2 – Student 4: platform, voice server, repository
+# /platform/agent/      @STUDENT4_USERNAME
+# /platform/infra/      @STUDENT4_USERNAME
+# /.github/             @STUDENT4_USERNAME

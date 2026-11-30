@@ -1,0 +1,24 @@
+{
+  "contract": "turn_decision",
+  "version": "0.1.0",
+  "session_id": "SES-20270105-A1B2C3",
+  "turn_index": 3,
+  "action": "follow_up",
+  "item_id": "AI201-LO03-B4-0009",
+  "bloom_level": 4,
+  "utterance": "كلامك صح إن الاتنين مقبولين. طيب ده بيأثر إزاي على عدد العقد اللي A* بيوسّعها؟",
+  "language": "ar-EG",
+  "reason": "Student explained admissibility and dominance but not the effect on node expansions; probe at Analyze level.",
+  "evidence_turn_indexes": [
+    2
+  ],
+  "time_remaining_s": 840,
+  "questions_asked_so_far": 2,
+  "decided_at": "2027-01-05T10:42:13Z",
+  "model": {
+    "model_id": "Qwen/Qwen3-32B",
+    "endpoint": "interviewer-llm",
+    "prompt_version": "interviewer-prompt-0.1",
+    "latency_ms": 640
+  }
+}

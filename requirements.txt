@@ -1,0 +1,5 @@
+# Core (needed for tests and CI)
+jsonschema>=4.21
+requests>=2.31
+jiwer>=3.0
+pytest>=8.0

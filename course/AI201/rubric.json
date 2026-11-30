@@ -1,0 +1,21 @@
+{
+  "rubric_id": "AI201-ORAL-RUBRIC-v0",
+  "course_id": "AI201",
+  "scale": "0-4 per criterion, per question item",
+  "criteria": [
+    {"criterion_id": "C1", "name": "Correctness", "weight": 0.4,
+     "levels": {"0": "No answer or wrong", "1": "Major errors, a fragment is right", "2": "Partly correct; misses a required point", "3": "Correct; minor gap", "4": "Fully correct, covers all required points"}},
+    {"criterion_id": "C2", "name": "Reasoning and justification", "weight": 0.3,
+     "levels": {"0": "No reasoning", "1": "Asserts without reasons", "2": "Some reasoning, gaps or only after prompting", "3": "Clear reasoning with a small gap", "4": "Clear, complete reasoning; handles a follow-up"}},
+    {"criterion_id": "C3", "name": "Use of concepts and terminology", "weight": 0.2,
+     "levels": {"0": "Terms absent or misused", "1": "Several misused terms", "2": "Mostly right, some confusion", "3": "Correct terms, Arabic or English", "4": "Precise terms and relates concepts"}},
+    {"criterion_id": "C4", "name": "Communication", "weight": 0.1,
+     "levels": {"0": "Not understandable", "1": "Hard to follow", "2": "Understandable with effort", "3": "Clear", "4": "Clear and well organised"}}
+  ],
+  "rules": [
+    "Grade the meaning, not the dialect: MSA, Egyptian Arabic and English terms are equally acceptable.",
+    "Every score must quote the student's words as evidence (contract #2 evidence_quotes).",
+    "Do not penalise speech-recognition errors that are clearly not the student's; flag low_asr_confidence instead.",
+    "Flag needs_human_review when council members differ by more than 1 point on any criterion."
+  ]
+}

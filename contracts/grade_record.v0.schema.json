@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-examiner.local/contracts/grade_record.v0.schema.json",
+  "title": "Contract #2 - Grade record v0",
+  "description": "The grade the grading council gives one student answer (or one whole session) against a rubric, with evidence quotes from the transcript. Produced by the grading council (Team 1), stored with the session record (#5).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract", "version", "grade_id", "session_id", "scope", "rubric_id", "criteria", "total", "confidence", "flags", "council", "graded_at"],
+  "properties": {
+    "contract": {"const": "grade_record"},
+    "version": {"const": "0.1.0"},
+    "grade_id": {"type": "string", "pattern": "^GRD-[0-9]{8}-[A-Z0-9]{6}-[0-9]{2}$"},
+    "session_id": {"type": "string", "pattern": "^SES-[0-9]{8}-[A-Z0-9]{6}$"},
+    "scope": {"enum": ["item", "session"], "description": "Grade for one question item or for the whole session"},
+    "item_id": {"type": ["string", "null"], "pattern": "^[A-Z]{2,6}[0-9]{0,4}-LO[0-9]{2}-B[1-6]-[0-9]{4}$"},
+    "rubric_id": {"type": "string"},
+    "criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["criterion_id", "score", "max_score", "evidence_quotes"],
+        "properties": {
+          "criterion_id": {"type": "string"},
+          "name": {"type": "string"},
+          "score": {"type": "number", "minimum": 0},
+          "max_score": {"type": "number", "exclusiveMinimum": 0},
+          "rationale": {"type": "string"},
+          "evidence_quotes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["turn_index", "quote"],
+              "properties": {
+                "turn_index": {"type": "integer", "minimum": 0},
+                "quote": {"type": "string", "minLength": 1, "description": "Verbatim words from the transcript"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "total": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["score", "max_score"],
+      "properties": {"score": {"type": "number", "minimum": 0}, "max_score": {"type": "number", "exclusiveMinimum": 0}}
+    },
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1, "description": "Council confidence in the grade, 0-1"},
+    "flags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"enum": ["needs_human_review", "council_disagreement", "low_asr_confidence", "off_topic", "no_answer", "possible_integrity_issue", "technical_problem"]}
+    },
+    "council": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["council_version", "members"],
+      "properties": {
+        "council_version": {"type": "string", "description": "Version of the council setup (models + prompts + rules)"},
+        "members": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["role", "model_id"],
+            "properties": {
+              "role": {"enum": ["chair", "member"]},
+              "model_id": {"type": "string"},
+              "initial_total": {"type": "number"},
+              "final_total": {"type": "number"}
+            }
+          }
+        },
+        "deliberation_rounds": {"type": "integer", "minimum": 0}
+      }
+    },
+    "human_review": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "reviewer_role": {"type": "string"},
+        "final_total": {"type": "number"},
+        "note": {"type": "string"},
+        "reviewed_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "graded_at": {"type": "string", "format": "date-time"}
+  }
+}

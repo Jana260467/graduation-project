@@ -1,0 +1,53 @@
+{
+  "contract": "question_item",
+  "version": "0.1.0",
+  "item_id": "AI201-LO02-B3-0005",
+  "course_id": "AI201",
+  "outcome": {
+    "outcome_id": "LO02",
+    "text": "Formulate problems as state-space search and apply uninformed search (BFS, DFS, UCS, IDS)"
+  },
+  "bloom_level": {
+    "level": 3,
+    "name": "apply"
+  },
+  "question": {
+    "ar": "صُغ مسألة اللغز الثماني كمسألة بحث: الحالة، الأفعال، نموذج الانتقال، اختبار الهدف، والتكلفة.",
+    "en": "Formulate the 8-puzzle as a search problem: state, actions, transition model, goal test, cost."
+  },
+  "expected_answer_points": [
+    {
+      "point_id": "P1",
+      "text": "State = positions of 8 tiles and blank.",
+      "weight": 0.25,
+      "required": true
+    },
+    {
+      "point_id": "P2",
+      "text": "Actions = move blank Left/Right/Up/Down.",
+      "weight": 0.25,
+      "required": true
+    },
+    {
+      "point_id": "P3",
+      "text": "Goal test = matches target configuration.",
+      "weight": 0.25,
+      "required": true
+    },
+    {
+      "point_id": "P4",
+      "text": "Each move costs 1.",
+      "weight": 0.25,
+      "required": false
+    }
+  ],
+  "source_passage": {
+    "document": "AI201 lecture notes – lectures/02-uninformed-search.md",
+    "location": "§2.1 Problem formulation",
+    "text": "8-puzzle: state = position of the 8 tiles and the blank; actions = move blank Left/Right/Up/Down; goal = the target configuration; each move costs 1."
+  },
+  "item_version": "0.1.0",
+  "status": "draft",
+  "author": "Team 1 (drafted for expert review)",
+  "created_at": "2026-11-30T00:00:00Z"
+}

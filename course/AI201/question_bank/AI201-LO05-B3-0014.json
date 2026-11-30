@@ -1,0 +1,47 @@
+{
+  "contract": "question_item",
+  "version": "0.1.0",
+  "item_id": "AI201-LO05-B3-0014",
+  "course_id": "AI201",
+  "outcome": {
+    "outcome_id": "LO05",
+    "text": "Train, evaluate and compare supervised learning models; diagnose over- and under-fitting"
+  },
+  "bloom_level": {
+    "level": 3,
+    "name": "apply"
+  },
+  "question": {
+    "ar": "عندك 1000 عملية منها 10 احتيال. موديل بيقول دايمًا «مش احتيال». دقته كام؟ وليه المقياس ده مضلل هنا؟",
+    "en": "1,000 transactions, 10 fraud; a model always says 'not fraud'. Accuracy? Why misleading?"
+  },
+  "expected_answer_points": [
+    {
+      "point_id": "P1",
+      "text": "Accuracy = 99%.",
+      "weight": 0.3,
+      "required": true
+    },
+    {
+      "point_id": "P2",
+      "text": "Recall = 0: finds no fraud.",
+      "weight": 0.4,
+      "required": true
+    },
+    {
+      "point_id": "P3",
+      "text": "Imbalanced data: use precision/recall/F1.",
+      "weight": 0.3,
+      "required": true
+    }
+  ],
+  "source_passage": {
+    "document": "AI201 lecture notes – lectures/05-supervised-learning.md",
+    "location": "§5.6 Metrics – worked example",
+    "text": "A model that always says 'not fraud' has 99% accuracy and 0% recall."
+  },
+  "item_version": "0.1.0",
+  "status": "draft",
+  "author": "Team 1 (drafted for expert review)",
+  "created_at": "2026-11-30T00:00:00Z"
+}

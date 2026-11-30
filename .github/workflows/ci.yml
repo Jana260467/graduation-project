@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Validate contracts
+        run: python contracts/validate.py
+      - name: Shell scripts parse
+        run: for f in platform/*/*.sh scripts/*.sh; do bash -n "$f"; done
+      - name: Tests
+        run: pytest
+      - name: Eval harness runs on the sample export
+        working-directory: eval
+        run: python -m harness.run --input sample_exports --output results/ci-run.json
