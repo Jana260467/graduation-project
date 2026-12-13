@@ -1,0 +1,4 @@
+file,speaker_id,session_id,recording_date,session_no,turn,item_id,style,room,microphone,dialect,age_band,gender,consent_ref,duration_s,validation_status,recording_status,rerecord_required,operator,notes,reference
+spk-000/spk-000_t01.wav,spk-000,RS-20270111-000-01,2027-01-11,1,t01,,read,quiet,headset,other,undisclosed,undisclosed,CONSENT-0000-0000,9.8,PASS,rehearsal,no,OP-1,EXAMPLE ROW - operator rehearsal not a participant,
+spk-000/spk-000_t04.wav,spk-000,RS-20270111-000-01,2027-01-11,1,t04,AI201-LO02-B2-0004,read,quiet,headset,other,undisclosed,undisclosed,CONSENT-0000-0000,7.1,PASS,rehearsal,no,OP-1,EXAMPLE ROW,
+spk-000/spk-000_t15.wav,spk-000,RS-20270111-000-01,2027-01-11,1,t15,AI201-LO01-B2-0001,spontaneous,quiet,headset,other,undisclosed,undisclosed,CONSENT-0000-0000,38.4,WARN,rehearsal,no,OP-1,EXAMPLE ROW - long pause,

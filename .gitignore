@@ -38,3 +38,14 @@ eval/results/local-*.json
 eval/results/debug-*.json
 eval/results/ci-*.json
 .venv-speech/
+
+# Speech test set (Student 2, Week 2): recordings, consent and reports stay on site
+**/speech-raw/
+/reports/
+**/sessions/RS-*.json
+**/hypotheses.json
+.coverage
+# Secrets (MinIO keys etc.)
+**/secrets/
+*.key
+*.pem
