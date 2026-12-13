@@ -14,6 +14,14 @@ from . import __version__
 from .loader import load_exports
 from .metrics import grade_agreement, latency_summary, question_stacking_rate, wer
 from .results import add_metric, new_results, write_results
+from .text_norm import normalize_arabic
+
+
+def _safe_wer(refs: list[str], hyps: list[str]) -> float | None:
+    """WER, or None when no reference has words (contract #6 allows empty reference texts)."""
+    if not any(normalize_arabic(r) for r in refs):
+        return None
+    return round(wer(refs, hyps), 4)
 
 
 def evaluate(exports: list[dict]) -> dict:
@@ -54,12 +62,13 @@ def evaluate(exports: list[dict]) -> dict:
             "session_id": s["session_id"],
             "student_turns": sum(1 for t in s["turns"] if t["speaker"] == "student"),
             "examiner_turns": len(ex),
-            "wer": round(wer(s_refs, s_hyps), 4) if s_refs else None,
+            "wer": _safe_wer(s_refs, s_hyps),
         })
 
     add_metric(res, "sessions", len(exports))
-    if all_refs:
-        add_metric(res, "wer", round(wer(all_refs, all_hyps), 4), "ratio", n_utterances=len(all_refs))
+    overall_wer = _safe_wer(all_refs, all_hyps)
+    if overall_wer is not None:
+        add_metric(res, "wer", overall_wer, "ratio", n_utterances=sum(1 for r in all_refs if r.strip()))
     add_metric(res, "question_stacking_rate", round(question_stacking_rate(examiner_texts), 4), "ratio")
     if ttft:
         add_metric(res, "llm_ttft", latency_summary(ttft), "ms")

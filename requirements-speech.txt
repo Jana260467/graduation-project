@@ -1,2 +1,4 @@
-# Only on the machine that runs the speech smoke test (Spark 2 / a laptop)
-faster-whisper>=1.0
+# Only on the machines that record or transcribe speech (recording laptop, Spark 2)
+faster-whisper>=1.0   # speech recognition (smoke_test.py)
+sounddevice>=0.4.6    # microphone input for record_session.py (needs PortAudio; bundled on Windows/macOS wheels)
+minio>=7.2            # upload_minio.py -> MinIO bucket speech-raw
