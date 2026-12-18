@@ -3,6 +3,7 @@
 Student 1 answers for the **turn-decision** and **question-item** contracts. These are proposals to read
 field by field with the TL and Student 3. **No schema file in `contracts/` was changed**: edits happen only
 after the TL approves and Student 4 logs them in `docs/contracts/CHANGELOG.md` (plan, section 3).
+Ready-to-approve schema files with valid examples: [proposals/](proposals/README.md).
 Numbering: the guide calls them #2 (turn decision) and #4 (question item); our repository calls them #1 and #4.
 
 ## Turn decision (guide #2, repo #1 `turn_decision.v0.schema.json`)

@@ -8,6 +8,7 @@
 | [course.py](course.py) | Parses course/AI201: outcomes, units, sections, blueprint cells |
 | [generation_prompt_v0.json](generation_prompt_v0.json) · [generation-prompt-v0.md](generation-prompt-v0.md) | Generation prompt v0 (exact text) and why it is written that way |
 | [generate.py](generate.py) | Runs the prompt for one cell, checks every item, assigns IDs, saves drafts + a trial report |
+| [review_sheet.py](review_sheet.py) | Expert review: `make` a sheet of draft items, `apply` the experts' approve / revise / reject (approval needs `bloom_ok = yes` and an expert reviewer) |
 | [trial/](trial/) | Trial output on 2 blueprint cells (AI201-LO03-B4, AI201-LO05-B5): prompt, raw response, accepted items, report |
 
 ```bash

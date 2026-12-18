@@ -8,9 +8,9 @@
 
 | | Result |
 |---|---|
-| Whole test suite (`python -m pytest`) | **90 passed**, 0 failed (before this work: 39 passed) — same on Python 3.11 |
-| New tests | 51: `eval/tests/test_benchmark.py` 16 · `models/qgen/tests/test_qgen.py` 11 · `tests/test_course_materials.py` 24 |
-| `bash scripts/check_all.sh` (same steps as CI) | exit 0: contracts 6/6 valid · course materials up to date · item schema 8/8 valid · 90 tests · eval harness on the sample export |
+| Whole test suite (`python -m pytest`) | **94 passed**, 0 failed (before this work: 39 passed) — same on Python 3.11 |
+| New tests | 55: `eval/tests/test_benchmark.py` 16 · `models/qgen/tests/test_qgen.py` 12 · `tests/test_course_materials.py` 24 · `tests/test_contract_proposals.py` 3 |
+| `bash scripts/check_all.sh` (same steps as CI) | exit 0: contracts 6/6 valid · course materials up to date · item schema 8/8 valid · 94 tests · eval harness on the sample export |
 | Dependencies | `pip install -r requirements.txt` — no new packages were needed (jsonschema, requests, pytest already there) |
 | Existing features | All 39 existing tests still pass; `llm_smoke.py`, `bench.py`, the eval harness and `contracts/validate.py` were run by hand and work as before |
 
@@ -44,7 +44,15 @@
 | `test_blueprint_cells_come_from_the_syllabus` | 27 cells = sum of highest Bloom levels; a cell above the syllabus level is refused |
 | `test_prompt_contains_cell_sources_and_rules` | The prompt has the cell, the lecture headings and the approval rule; n > 5 refused |
 | `test_pipeline_rejects_bad_model_output` | A model that sets `status: approved` or cites the wrong lecture is rejected; prose is rejected |
+| `test_expert_review_sheet_round_trip` | Review sheet made; a "student" reviewer and approval without `bloom_ok = yes` are refused; an expert's approval is written with an SME review block and the item still validates |
 | `test_pipeline_against_mock_server` | The live call path works and a non-JSON answer is rejected without a crash |
+
+### Contract proposals (`tests/test_contract_proposals.py`)
+| Test | Proves |
+|---|---|
+| `test_proposal_examples_validate` | Both v0.2 proposal schemas are valid JSON Schema and their examples validate |
+| `test_every_v0_action_maps_to_a_valid_v02_decision` | Each of the 8 v0 actions maps to a valid ask / follow_up / close decision |
+| `test_follow_up_needs_a_kind_and_approval_needs_an_sme` | The two new rules are enforced |
 
 ### Course materials (`tests/test_course_materials.py`)
 | Test | Proves |

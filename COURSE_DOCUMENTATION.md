@@ -10,7 +10,7 @@ The organised material is in [course_materials/](course_materials/README.md).
 |---|---|
 | **Course** | AI201 – Introduction to Artificial Intelligence (3 credits, Year 2, CS/AI programmes) |
 | **Oral exam language** | Arabic (MSA or Egyptian Arabic); English technical terms allowed |
-| **Textbook** | Russell & Norvig, *Artificial Intelligence: A Modern Approach*, 4th ed., 2020 (AIMA) |
+| **Textbook** | Russell & Norvig, *Artificial Intelligence: A Modern Approach*, 4th ed., Pearson 2020 (AIMA, ISBN 978-0-13-461099-3). Chapter numbers and titles used by each unit are verified in [sources.md](course_materials/05_sources_references/sources.md) |
 | **Package in the repository** | [`course/AI201/`](course/AI201/README.md) — 35 files |
 | **Chosen** | 30 Nov 2026, from three candidates scored on seven criteria: AI201 4.55, CS214 Data Structures 4.00, IS331 Database Systems 3.20 ([docs/course-shortlist.md](docs/course-shortlist.md)). Recorded at kick-off by the tech lead (Week 1 exit item 3) |
 
@@ -106,7 +106,7 @@ Full table with every item and prompt: [course_materials/04_lo_mapping/lo-mappin
 | All 21 bank items and the 6 trial items | `draft`, never expert-reviewed | Experts |
 | Item ID format (ours `AI201-LO03-B4-0009` vs the guide's `BLM-3-017`) and level scale (Bloom 1–6 vs "level 1–4") | Open | TL (Monday contracts review, plan question 4) |
 | Pass marks | Not in any document | Instructor (plan question 8) |
-| AIMA textbook | Copyrighted, not in the repository | Library copy |
+| AIMA textbook | Copyrighted, not in the repository; chapter titles verified, section numbers not | Library copy |
 
 Week 2 correction: 14 bank items had a paraphrased `source_passage` (or a heading that does not exist); they now
 quote their section word for word (item version 0.1.1), and a test keeps it that way.

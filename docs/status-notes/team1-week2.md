@@ -16,7 +16,7 @@ done*. Update the Status column on Thursday from the evidence.
 | Benchmark report | Method written; table empty | `docs/benchmark-week2.md` (filled by `report.py`) | All 15 cells from Spark 1 + recommendation Thu |
 | Item schema v0 + 2 examples | **Done** (draft for TL review) | `models/qgen/item_schema.v0.json`, `models/qgen/examples/` validate and convert to contract #4 | Monday review; contract changes logged by Student 4 |
 | Generation prompt v0 + trial | **Done** with a development-session model | `models/qgen/generation-prompt-v0.md`, `trial/` (2 cells, 6 draft items, all cite a verbatim source, none approved) | Re-run on Spark 1 with the chosen model (Wed) |
-| Contract review notes | **Done** | `docs/contracts/student1-review-notes-week2.md` | TL decisions Monday |
+| Contract review notes | **Done** | `docs/contracts/student1-review-notes-week2.md`, v0.2 schemas in `docs/contracts/proposals/` (examples validate) | TL decisions Monday |
 | Course materials and LO mapping | **Done** | `course_materials/`, `COURSE_DOCUMENTATION.md` | Experts' originals (Tue) |
 
 ## Week 1 carry-overs owned by Student 1

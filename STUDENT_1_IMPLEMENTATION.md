@@ -19,7 +19,8 @@ schema and generation prompt); answers for the **turn-decision** and **question-
 | Generation prompt v0 | Input one cell + sources, output items only, sources cited, trial output, none approved | [models/qgen/generation-prompt-v0.md](models/qgen/generation-prompt-v0.md), [trial/](models/qgen/trial/) |
 | Team 1 status note | Status of Team 1's exit items, blockers | [docs/status-notes/team1-week2.md](docs/status-notes/team1-week2.md) |
 | Research (3 questions) | Compliance without guided decoding; Bloom paper → prompt; chat templates | [docs/research/student1-week2-research.md](docs/research/student1-week2-research.md) |
-| Contract review prep | Turn decision, question item | [docs/contracts/student1-review-notes-week2.md](docs/contracts/student1-review-notes-week2.md) |
+| Contract review prep | Turn decision, question item | [docs/contracts/student1-review-notes-week2.md](docs/contracts/student1-review-notes-week2.md); ready-to-approve v0.2 schemas + examples in [docs/contracts/proposals/](docs/contracts/proposals/README.md) |
+| Expert work prepared | Scoring guide, item review sheet and tool | [docs/expert-guide-week2.md](docs/expert-guide-week2.md), [models/qgen/review_sheet.py](models/qgen/review_sheet.py) |
 | Model list + swap schedule for Student 3 | | [eval/benchmark/models-week2.json](eval/benchmark/models-week2.json) |
 | Course materials (requested by the project owner) | Original course, LOs, mapping, sources | [course_materials/](course_materials/README.md), [COURSE_DOCUMENTATION.md](COURSE_DOCUMENTATION.md) |
 
@@ -112,7 +113,7 @@ memory.py, blind.py, score.py, report.py, models-week2.json, README.md, private/
 generation_prompt_v0.json, generation-prompt-v0.md, generate.py, README.md, examples/ ×2, trial/ ×2 cells,
 tests/test_qgen.py) · `course_materials/` (build script, README, 01–05) · `tests/test_course_materials.py` ·
 `docs/benchmark-week2.md` · `docs/research/student1-week2-research.md` ·
-`docs/contracts/student1-review-notes-week2.md` · `docs/status-notes/team1-week2.md` ·
+`docs/contracts/student1-review-notes-week2.md` · `docs/contracts/proposals/` (v0.2 schemas, examples) · `tests/test_contract_proposals.py` · `docs/status-notes/team1-week2.md` ·
 `COURSE_DOCUMENTATION.md` · `STUDENT_1_IMPLEMENTATION.md` · `TESTING_REPORT.md`.
 
 **Modified (small, backward compatible):**
@@ -131,7 +132,7 @@ tests/test_qgen.py) · `course_materials/` (build script, README, 01–05) · `t
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-python -m pytest                                         # 90 passed
+python -m pytest                                         # 94 passed
 bash scripts/check_all.sh                                # everything CI runs
 ```
 On Spark 1: section 6 of [docs/benchmark-week2.md](docs/benchmark-week2.md).

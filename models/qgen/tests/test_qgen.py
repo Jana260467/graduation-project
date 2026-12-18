@@ -125,3 +125,38 @@ def test_pipeline_against_mock_server(tmp_path):
         srv.shutdown()
     res = generate.run("AI201-LO02-B3", text, MODEL_ID, out_dir=tmp_path, n=1)
     assert res["items"] == [] and "not JSON" in res["notes"]
+
+
+def test_expert_review_sheet_round_trip(tmp_path, monkeypatch):
+    """Review sheet: experts' decisions are applied; approval needs bloom_ok=yes and an expert reviewer."""
+    import csv
+    import shutil
+    import review_sheet
+    root = tmp_path / "repo"
+    (root / "items").mkdir(parents=True)
+    src = TRIAL[0]
+    dst = root / "items" / src.name
+    shutil.copy(src, dst)
+    monkeypatch.setattr(review_sheet, "ROOT", root)
+    sheet = tmp_path / "sheet.csv"
+    assert review_sheet.make_sheet([dst], sheet) == 1
+    rows = list(csv.DictReader(sheet.open(encoding="utf-8-sig")))
+    assert rows[0]["decision_approve_revise_reject"] == ""
+
+    def write(decision, bloom_ok):
+        rows[0]["decision_approve_revise_reject"], rows[0]["bloom_ok_yes_no"] = decision, bloom_ok
+        with sheet.open("w", newline="", encoding="utf-8-sig") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+            w.writeheader()
+            w.writerows(rows)
+
+    with pytest.raises(review_sheet.ReviewError):
+        review_sheet.apply_sheet(sheet, "student 1")
+    write("approve", "no")
+    with pytest.raises(review_sheet.ReviewError):
+        review_sheet.apply_sheet(sheet, "SME-1")
+    write("approve", "yes")
+    assert review_sheet.apply_sheet(sheet, "SME-1")["approved"] == [_load(src)["item_id"]]
+    item = _load(dst)
+    assert item["status"] == "approved" and item["review"]["reviewed_by_role"] == "sme"
+    assert item_errors(item) == []
