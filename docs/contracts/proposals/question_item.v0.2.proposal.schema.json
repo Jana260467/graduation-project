@@ -1,0 +1,354 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-examiner.local/contracts/question_item.v0.2.proposal.schema.json",
+  "title": "Contract #4 - Question item v0.2 PROPOSAL (= item schema v0; not in force until the tech lead approves)",
+  "description": "One examinable oral-exam question in the shape the guide asks for (slide 11): ID, course and blueprint cell, level, question, expected points, follow-ups, rubric criteria, source page, status (only experts move it to approved), author (model or SME), version. It is a superset of contract #4 (question_item v0): models/qgen/convert.py turns every valid item into a valid contract #4 item. Field changes to contract #4 itself go through the tech lead (docs/contracts/student1-review-notes-week2.md).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "version",
+    "item_id",
+    "course_id",
+    "blueprint_cell",
+    "question",
+    "expected_points",
+    "follow_ups",
+    "rubric_criteria",
+    "source",
+    "status",
+    "author",
+    "item_version"
+  ],
+  "properties": {
+    "contract": {
+      "const": "question_item"
+    },
+    "version": {
+      "const": "0.2.0"
+    },
+    "item_id": {
+      "type": "string",
+      "pattern": "^[A-Z]{2,6}[0-9]{0,4}-LO[0-9]{2}-B[1-6]-[0-9]{4}$",
+      "description": "Kept in our Week 1 format <COURSE>-LO<nn>-B<bloom>-<nnnn> until the TL decides (plan, question 4). Assigned by code, never by the model."
+    },
+    "course_id": {
+      "type": "string",
+      "pattern": "^[A-Z]{2,6}[0-9]{0,4}$"
+    },
+    "blueprint_cell": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The blueprint cell = one learning outcome x one Bloom level. 'topic' is the guide's topic field.",
+      "required": [
+        "cell_id",
+        "outcome_id",
+        "outcome_text",
+        "bloom_level",
+        "bloom_name",
+        "topic"
+      ],
+      "properties": {
+        "cell_id": {
+          "type": "string",
+          "pattern": "^[A-Z]{2,6}[0-9]{0,4}-LO[0-9]{2}-B[1-6]$"
+        },
+        "outcome_id": {
+          "type": "string",
+          "pattern": "^LO[0-9]{2}$"
+        },
+        "outcome_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bloom_level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "bloom_name": {
+          "enum": [
+            "remember",
+            "understand",
+            "apply",
+            "analyze",
+            "evaluate",
+            "create"
+          ]
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ar"
+      ],
+      "properties": {
+        "ar": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 600
+        },
+        "en": {
+          "type": "string"
+        }
+      }
+    },
+    "expected_points": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "point_id",
+          "text",
+          "weight",
+          "required"
+        ],
+        "properties": {
+          "point_id": {
+            "type": "string",
+            "pattern": "^P[0-9]{1,2}$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "weight": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+          },
+          "required": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "follow_ups": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "description": "Follow-up questions the interviewer may ask (blueprint: up to 1 per item in a session).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "follow_up_id",
+          "ar",
+          "purpose"
+        ],
+        "properties": {
+          "follow_up_id": {
+            "type": "string",
+            "pattern": "^F[0-9]$"
+          },
+          "ar": {
+            "type": "string",
+            "minLength": 5
+          },
+          "en": {
+            "type": "string"
+          },
+          "purpose": {
+            "enum": [
+              "probe_reasoning",
+              "probe_missing_point",
+              "clarify",
+              "extend"
+            ]
+          },
+          "targets_points": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^P[0-9]{1,2}$"
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "rubric_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Which criteria of rubric AI201-ORAL-RUBRIC-v0 this item is mainly graded on, and what to look for.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "criterion_id",
+          "focus"
+        ],
+        "properties": {
+          "criterion_id": {
+            "enum": [
+              "C1",
+              "C2",
+              "C3",
+              "C4"
+            ]
+          },
+          "focus": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document",
+        "location",
+        "quote"
+      ],
+      "description": "The guide's 'source page'. Our lecture notes have sections, not pages; 'page' is for the experts' PDFs and slides once they are handed over.",
+      "properties": {
+        "document": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Repository path of the course material"
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Section heading, e.g. §3.4 Designing heuristics (8-puzzle)"
+        },
+        "page": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 10,
+          "description": "Verbatim passage from the document the item is grounded in"
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "expert_reviewed",
+        "approved",
+        "retired"
+      ],
+      "description": "Generated items are always draft. Only an SME moves an item to expert_reviewed or approved."
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reviewed_by_role",
+        "reviewer",
+        "reviewed_at"
+      ],
+      "properties": {
+        "reviewed_by_role": {
+          "const": "sme"
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Expert's role/initials, no personal data in Git"
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "comment": {
+          "type": "string"
+        }
+      }
+    },
+    "author": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "model",
+            "sme"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Model ID as served, or the SME's role"
+        },
+        "prompt_version": {
+          "type": "string"
+        }
+      }
+    },
+    "item_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "expert_reviewed",
+              "approved"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "review"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "author": {
+            "properties": {
+              "kind": {
+                "const": "model"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "author": {
+            "required": [
+              "kind",
+              "id",
+              "prompt_version"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

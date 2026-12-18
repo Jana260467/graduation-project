@@ -1,0 +1,42 @@
+{
+  "schema": "qgen_item",
+  "schema_version": "0.1.0",
+  "item_id": "AI201-LO02-B3-0005",
+  "course_id": "AI201",
+  "blueprint_cell": {
+    "cell_id": "AI201-LO02-B3",
+    "outcome_id": "LO02",
+    "outcome_text": "Formulate problems as state-space search and apply uninformed search (BFS, DFS, UCS, IDS)",
+    "bloom_level": 3,
+    "bloom_name": "apply",
+    "topic": "Unit 2 – Problem solving by searching (uninformed search)"
+  },
+  "question": {
+    "ar": "صُغ مسألة اللغز الثماني كمسألة بحث: الحالة، الأفعال، نموذج الانتقال، اختبار الهدف، والتكلفة.",
+    "en": "Formulate the 8-puzzle as a search problem: state, actions, transition model, goal test, cost."
+  },
+  "expected_points": [
+    {"point_id": "P1", "text": "State = positions of the 8 tiles and the blank.", "weight": 0.25, "required": true},
+    {"point_id": "P2", "text": "Actions = move the blank Left/Right/Up/Down (only where possible).", "weight": 0.25, "required": true},
+    {"point_id": "P3", "text": "Goal test = the board matches the target configuration.", "weight": 0.25, "required": true},
+    {"point_id": "P4", "text": "Each move costs 1, so path cost = number of moves.", "weight": 0.25, "required": false}
+  ],
+  "follow_ups": [
+    {"follow_up_id": "F1", "ar": "ونموذج الانتقال Result(s, a) بيرجّع إيه بالظبط لما نحرّك الفراغ لفوق؟", "en": "What exactly does Result(s, a) return when the blank moves up?", "purpose": "probe_missing_point", "targets_points": ["P2"]},
+    {"follow_up_id": "F2", "ar": "ليه بنحرّك الفراغ بدل ما نحرّك البلاطات؟ إيه الفايدة؟", "en": "Why move the blank rather than the tiles? What is gained?", "purpose": "probe_reasoning", "targets_points": ["P1", "P2"]}
+  ],
+  "rubric_criteria": [
+    {"criterion_id": "C1", "focus": "All five parts of the formulation are present and correct."},
+    {"criterion_id": "C3", "focus": "Uses state, action, transition model and goal test correctly (Arabic or English)."}
+  ],
+  "source": {
+    "document": "course/AI201/lectures/02-uninformed-search.md",
+    "location": "§2.1 Problem formulation",
+    "page": null,
+    "quote": "state = position of the 8 tiles and the blank; actions = move blank Left/Right/Up/Down; goal = the target configuration; each move costs 1."
+  },
+  "status": "draft",
+  "author": {"kind": "model", "id": "AI-assisted Week 1 draft (development session), extended in Week 2", "prompt_version": "week1-bank-draft"},
+  "item_version": "0.2.0",
+  "created_at": "2026-11-30T00:00:00Z"
+}

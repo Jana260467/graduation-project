@@ -20,6 +20,10 @@ jobs:
         run: python contracts/validate.py
       - name: Shell scripts parse
         run: for f in platform/*/*.sh scripts/*.sh scripts/week1/*.sh; do bash -n "$f"; done
+      - name: Course materials match the course files
+        run: python course_materials/build_lo_mapping.py --check
+      - name: Item schema v0 examples and trial items
+        run: python models/qgen/item_schema.py models/qgen/examples/*.json models/qgen/trial/*/AI201-*.json
       - name: Tests
         run: pytest
       - name: Eval harness runs on the sample export

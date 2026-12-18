@@ -10,7 +10,7 @@
     "version": {"const": "0.1.0"},
     "run_id": {"type": "string"},
     "created_at": {"type": "string"},
-    "component": {"enum": ["eval_harness", "arabic_quality_check", "speech_smoke_test", "serving_benchmark", "agent_smoke_test"]},
+    "component": {"enum": ["eval_harness", "arabic_quality_check", "speech_smoke_test", "serving_benchmark", "agent_smoke_test", "interviewer_benchmark", "question_generation"]},
     "subject": {"type": "object", "description": "What was measured, e.g. {model_id, endpoint} or {asr_model}"},
     "environment": {"type": "object", "description": "Where it ran, e.g. {host: spark-1, gpu, versions}"},
     "metrics": {

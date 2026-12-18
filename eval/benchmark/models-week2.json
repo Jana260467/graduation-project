@@ -1,0 +1,20 @@
+{
+  "_comment": "Model list and swap schedule for Student 3 (Week 2 plan: 'Needs from others: Student 3 serves each candidate in turn'). Slots are schedule names, NOT the blind labels A/B/C (blind.py draws those at random). base_url is filled in from contract #3 once vLLM answers on Spark 1.",
+  "host": "spark-1",
+  "settings": {"temperature": 0.2, "max_tokens": 400, "top_p": 1.0, "seed": 2027, "guided_decoding": false},
+  "models": [
+    {"slot": "run-1", "day": "2027-01-11", "model_id": "Qwen/Qwen3-32B", "weights_gb_bf16": 66, "licence": "Apache-2.0",
+     "extra_body": {"chat_template_kwargs": {"enable_thinking": false}},
+     "notes": "Hybrid thinking model: thinking is switched off per request so the examiner speaks at once."},
+    {"slot": "run-2", "day": "2027-01-12", "model_id": "google/gemma-3-27b-it", "weights_gb_bf16": 54, "licence": "Gemma Terms of Use",
+     "extra_body": {},
+     "notes": "Accept the licence on Hugging Face before Sunday. Check how its chat template places the system prompt."},
+    {"slot": "run-3", "day": "2027-01-12", "model_id": "inceptionai/jais-family-30b-16k-chat", "weights_gb_bf16": 60, "licence": "Apache-2.0 (check card)",
+     "extra_body": {},
+     "notes": "May need --trust-remote-code. If it does not serve on our vLLM version, use the fallback and log why."}
+  ],
+  "fallback": [
+    {"model_id": "openai/gpt-oss-120b", "notes": "Stretch candidate from Week 1 (MXFP4, ~65 GB)."},
+    {"model_id": "ALLaM-AI/ALLaM-7B-Instruct-preview", "notes": "Small Arabic-first fallback."}
+  ]
+}
