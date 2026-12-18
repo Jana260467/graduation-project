@@ -1,0 +1,73 @@
+{
+  "schema": "qgen_item",
+  "schema_version": "0.1.0",
+  "item_id": "AI201-LO03-B4-0023",
+  "course_id": "AI201",
+  "blueprint_cell": {
+    "cell_id": "AI201-LO03-B4",
+    "outcome_id": "LO03",
+    "outcome_text": "Apply informed search (greedy best-first, A*) and analyse heuristics for admissibility and consistency",
+    "bloom_level": 4,
+    "bloom_name": "analyze",
+    "topic": "Unit 3 – Informed (heuristic) search"
+  },
+  "question": {
+    "ar": "ليه greedy best-first ممكن يرجّع مسار مش هو الأرخص، في حين إن A* بدالة مقبولة بيرجّع الأرخص؟ حلّل الفرق من ناحية القيمة اللي كل واحد بيختار على أساسها العقدة اللي هيوسّعها.",
+    "en": "Why can greedy best-first return a path that is not the cheapest while A* with an admissible heuristic returns the cheapest? Analyse the difference in the value each uses to pick the next node."
+  },
+  "expected_points": [
+    {
+      "point_id": "P1",
+      "text": "Greedy expands the smallest h(n) only and ignores the cost already paid, so it can be lured onto an expensive path.",
+      "weight": 0.4,
+      "required": true
+    },
+    {
+      "point_id": "P2",
+      "text": "A* expands the smallest f(n) = g(n) + h(n): cost so far plus estimated cost to go.",
+      "weight": 0.3,
+      "required": true
+    },
+    {
+      "point_id": "P3",
+      "text": "Because an admissible h never overestimates, A* (tree search) is cost-optimal.",
+      "weight": 0.3,
+      "required": true
+    }
+  ],
+  "follow_ups": [
+    {
+      "follow_up_id": "F1",
+      "ar": "ولو خلّينا h(n)=0 لكل العقد، A* هيبقى شبه أنهي خوارزمية؟",
+      "en": "If h(n)=0 for every node, which algorithm does A* become?",
+      "purpose": "extend",
+      "targets_points": [
+        "P2"
+      ]
+    }
+  ],
+  "rubric_criteria": [
+    {
+      "criterion_id": "C1",
+      "focus": "States correctly what each algorithm minimises and when A* is optimal."
+    },
+    {
+      "criterion_id": "C2",
+      "focus": "Explains why ignoring g(n) can lead to a costlier path, ideally with a small example."
+    }
+  ],
+  "source": {
+    "document": "course/AI201/lectures/03-informed-search.md",
+    "location": "§3.2 Greedy best-first search",
+    "quote": "Expands the node with the smallest h(n). Fast in practice but not optimal",
+    "page": null
+  },
+  "status": "draft",
+  "author": {
+    "kind": "model",
+    "id": "claude-opus-5-5 (development-session trial, not an on-site model)",
+    "prompt_version": "qgen-prompt-0.1"
+  },
+  "item_version": "0.1.0",
+  "created_at": "2026-12-18T12:36:45Z"
+}

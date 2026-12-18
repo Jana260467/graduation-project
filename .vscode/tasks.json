@@ -46,6 +46,18 @@
       "type": "shell",
       "command": "${command:python.interpreterPath} platform/serving/bench.py --base-url http://127.0.0.1:8000/v1 --model mock/arabic-examiner --runs 3 --out eval/results/serving-mock.json",
       "problemMatcher": []
+    },
+    {
+      "label": "Week 2: benchmark against mock (start the mock first)",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} eval/benchmark/run.py --base-url http://127.0.0.1:8000/v1 --model mock/arabic-examiner --host-label laptop --out eval/results/local-bench-mock.json",
+      "problemMatcher": []
+    },
+    {
+      "label": "Week 2: check course materials are up to date",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} course_materials/build_lo_mapping.py --check",
+      "problemMatcher": []
     }
   ]
 }

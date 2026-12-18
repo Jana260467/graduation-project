@@ -35,6 +35,26 @@
       "cwd": "${workspaceFolder}", "console": "integratedTerminal"
     },
     {
+      "name": "Benchmark: 30 prompts (mock)",
+      "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/eval/benchmark/run.py",
+      "args": ["--base-url", "http://127.0.0.1:8000/v1", "--model", "mock/arabic-examiner", "--host-label", "laptop", "--out", "eval/results/local-bench-mock.json"],
+      "cwd": "${workspaceFolder}", "console": "integratedTerminal"
+    },
+    {
+      "name": "QGen: show prompt for AI201-LO03-B4",
+      "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/models/qgen/generate.py",
+      "args": ["--cell", "AI201-LO03-B4", "--print-prompt"],
+      "cwd": "${workspaceFolder}", "console": "integratedTerminal"
+    },
+    {
+      "name": "Course materials: rebuild LO mapping",
+      "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/course_materials/build_lo_mapping.py",
+      "cwd": "${workspaceFolder}", "console": "integratedTerminal"
+    },
+    {
       "name": "Pytest: current file",
       "type": "debugpy", "request": "launch",
       "module": "pytest", "args": ["${file}"],
@@ -42,6 +62,7 @@
     }
   ],
   "compounds": [
-    {"name": "Mock vLLM + llm_smoke", "configurations": ["Mock vLLM server", "Agent: llm_smoke (mock)"]}
+    {"name": "Mock vLLM + llm_smoke", "configurations": ["Mock vLLM server", "Agent: llm_smoke (mock)"]},
+    {"name": "Mock vLLM + benchmark", "configurations": ["Mock vLLM server", "Benchmark: 30 prompts (mock)"]}
   ]
 }
