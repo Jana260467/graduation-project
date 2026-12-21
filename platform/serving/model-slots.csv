@@ -1,0 +1,4 @@
+slot,planned_day,model_id,model_revision,served_model,vllm_version,model_list_http_status,checked_utc,benchmark_handoff
+run-1,2027-01-11,Qwen/Qwen3-32B,,Qwen/Qwen3-32B,,,,Awaiting Spark 1 check
+run-2,2027-01-12,google/gemma-3-27b-it,,google/gemma-3-27b-it,,,,Awaiting Spark 1 check
+run-3,2027-01-12,inceptionai/jais-family-30b-16k-chat,,inceptionai/jais-family-30b-16k-chat,,,,Awaiting Spark 1 check
