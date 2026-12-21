@@ -1,0 +1,106 @@
+{
+  "format": "harness_results",
+  "version": "0.1.0",
+  "run_id": "RUN-20261221-140510-20f888",
+  "created_at": "2026-12-21T14:05:10+00:00",
+  "component": "speech_smoke_test",
+  "subject": {
+    "asr_version": "faster-whisper-large-v3@1.2.1-cpu-int8"
+  },
+  "environment": {
+    "host": "Yousef-Mohamed",
+    "machine": "AMD64",
+    "os": "Windows",
+    "python": "3.13.5"
+  },
+  "metrics": [
+    {
+      "name": "wer",
+      "value": 0.2143,
+      "unit": "ratio",
+      "n_clips": 3
+    },
+    {
+      "name": "audio_duration",
+      "value": 23.47,
+      "unit": "s"
+    },
+    {
+      "name": "processing_time",
+      "value": 31.67,
+      "unit": "s"
+    },
+    {
+      "name": "real_time_factor",
+      "value": 1.349,
+      "unit": "x"
+    },
+    {
+      "name": "clips_failed",
+      "value": 0,
+      "unit": "count"
+    },
+    {
+      "name": "clips_without_reference",
+      "value": 0,
+      "unit": "count"
+    }
+  ],
+  "items": [
+    {
+      "file": "../spk-000/spk-000_t01.wav",
+      "speaker_id": "spk-000",
+      "audio_s": 6.16,
+      "processing_s": 10.43,
+      "rtf": 1.693,
+      "wer": 0.125,
+      "ref_words": 8,
+      "substitutions": 0,
+      "deletions": 1,
+      "insertions": 0,
+      "status": "ok",
+      "error": "",
+      "format_warnings": []
+    },
+    {
+      "file": "../spk-000/spk-000_t03.wav",
+      "speaker_id": "spk-000",
+      "audio_s": 10.1,
+      "processing_s": 11.16,
+      "rtf": 1.105,
+      "wer": 0.3333,
+      "ref_words": 12,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 2,
+      "status": "ok",
+      "error": "",
+      "format_warnings": []
+    },
+    {
+      "file": "../spk-000/spk-000_t04.wav",
+      "speaker_id": "spk-000",
+      "audio_s": 7.21,
+      "processing_s": 10.08,
+      "rtf": 1.398,
+      "wer": 0.125,
+      "ref_words": 8,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 0,
+      "status": "ok",
+      "error": "",
+      "format_warnings": []
+    }
+  ],
+  "normalisation": {
+    "remove_diacritics": true,
+    "remove_tatweel": true,
+    "unify_alef": true,
+    "alef_maqsura_to_ya": true,
+    "ta_marbuta_to_ha": true,
+    "arabic_digits_to_latin": true,
+    "remove_punctuation": true,
+    "lowercase": true
+  }
+}
