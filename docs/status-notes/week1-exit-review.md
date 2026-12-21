@@ -17,7 +17,7 @@ Guide numbering of the contracts is used where it differs from the repository (s
 | 7 | Data inventory v0 shared with the DPO | DPO | `docs/data-inventory-v0.md`, `docs/requests/dpo-request.md` | DPO's acknowledgement | Done / Partly / Not |
 | 8 | Both Sparks set up and reachable | INT | `platform/infra/spark_setup.sh`, `docs/spark-setup-checklist.md` | `nvidia-smi` on both Sparks; reachability from the x86 server | Done / Partly / Not |
 | 9 | vLLM answers on Spark 1; Team 1 checked Arabic | INT, ML | `platform/serving/`, `eval/arabic_check/`; Arabic check folded into the Week 2 benchmark | A live vLLM answer from another machine | Done / Partly / Not |
-| 10 | Three Arabic clips transcribed, first WER | SP | `models/speech/smoke_test.py`; microphone problem fixed (`models/speech/audio_input.py`, `mic_check.py`) | 3 clips + `eval/results/speech-smoke-*.json` with a WER | Done / Partly / Not |
+| 10 | Three Arabic clips transcribed, first WER | SP | **Done 21 Dec 2026** on the recording laptop: microphone fixed (branch `student2-week2-mic-fix`), 3 read clips, faster-whisper large-v3 on CPU, **WER 21.4%** (t01 12.5%, t03 33.3%, t04 12.5%; 28 words). Audio stays on the laptop | `eval/results/speech-smoke-week1.json`; `mic_check.py --device 9` live | Done / Partly / Not |
 | 11 | Repository with owners; tracker; CI | INT | Repo, 25 issues, CI green; CODEOWNERS usernames and branch protection still to do | CODEOWNERS with real users; protected `main` | Done / Partly / Not |
 | 12 | Recording protocol reviewed; IT hours agreed | SP, IT | `docs/recording-protocol.md` v0.2 (PR #29); `docs/it-agreement.md` (not confirmed) | DPO/TL review recorded; IT hours in writing | Done / Partly / Not |
 

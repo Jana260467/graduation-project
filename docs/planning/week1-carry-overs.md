@@ -13,7 +13,7 @@ confirm or remove rows after the Sunday review.
 | 7 Data inventory to the DPO | Joint | Student 4, DPO | Not yet sent / answered | Tue 12 Jan | # | |
 | 8 Both Sparks set up and reachable | 2 | Student 3, IT | Hardware and IT access arrive in January | Sun 10 Jan (blocks Monday's run-1) | # | |
 | 9 vLLM on Spark 1; Arabic check | 2 / 1 | Student 3; Student 1 | Needs Spark 1; Arabic check is now the blind benchmark scoring | Mon 11 Jan | # | |
-| 10 Three Arabic clips, first WER | 1 | Student 2 | Microphone problem: device refused 16 kHz and the built-in microphone was too quiet (peak −25.3 dBFS, WER 100%). **Code fixed** (`audio_input.py`, `mic_check.py`); needs the USB headset and three good clips | Tue 12 Jan | # | |
+| 10 Three Arabic clips, first WER | 1 | Student 2 | Microphone problem: device refused 16 kHz and the built-in microphone was too quiet (peak −25.3 dBFS, WER 100%). **Closed 21 Dec 2026**: microphone fixed and tested on the laptop, 3 clips, first WER 21.4% | Sun 10 Jan (show live) | # | Closed |
 | 11 CODEOWNERS usernames, branch protection | 2 | Student 4 (repo owner runs `scripts/github_setup.sh`) | Usernames not collected | Mon 11 Jan | # | |
 | 12a Recording protocol reviewed | 1 | Student 2, DPO, TL | Protocol v0.2 waits for DPO approval | **Before Tue 12 Jan first session** | # | |
 | 12b IT hours agreed | Joint | Student 4, IT | Not confirmed in writing | **Sun 10 Jan, before Team 2 installs** | # | |
