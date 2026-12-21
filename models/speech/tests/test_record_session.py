@@ -119,7 +119,7 @@ def test_silent_take_suggests_rerecord(tmp_path, small_script):
     answers = SETUP[:5] + ["", "c"] + ["", "", "k"] + ["q"]  # mic check too quiet -> continue anyway; keep a bad take
     code, out, log = run_main(tmp_path, [*BASE, "--dpo-approval-ref", "D-1"], answers, recorder=rec,
                               script=small_script)
-    assert "TOO QUIET" in log and "WARNING" in log
+    assert "NO SIGNAL" in log and "WARNING" in log  # digital silence = muted or wrong device (mic fix)
     rows = list(csv.DictReader((out / "metadata.csv").open(encoding="utf-8")))
     assert rows[0]["validation_status"] == "FAIL" and rows[0]["rerecord_required"] == "yes"
     assert "RE-RECORD: t01" in log

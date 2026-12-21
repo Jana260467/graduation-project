@@ -146,7 +146,7 @@ def test_harness_does_not_crash_on_empty_references():
     assert {m["name"]: m["value"] for m in evaluate([e])["metrics"]}["wer"] < 0.2  # normal case unchanged
 
 
-def test_transcriber_auto_falls_back_to_cpu_int8(monkeypatch):
+def test_transcriber_auto_falls_back_to_cpu_int8(monkeypatch, tmp_path):
     """device=auto: CUDA float16 first, CPU int8 if CUDA is missing (no model download: WhisperModel is faked)."""
     import sys
     import types
@@ -171,4 +171,12 @@ def test_transcriber_auto_falls_back_to_cpu_int8(monkeypatch):
     tr = WhisperTranscriber("large-v3", device="auto")
     assert calls == [("cuda", "float16"), ("cpu", "int8")]
     assert tr.version == "faster-whisper-large-v3@9.9-cpu-int8"
-    assert tr("x.wav") == "مرحبا بيك"
+    import wave
+
+    clip = tmp_path / "x.wav"
+    with wave.open(str(clip), "wb") as w:  # the transcriber now decodes the WAV itself (PyAV metadata_errors fix)
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(16000)
+        w.writeframes(b"\x00\x00" * 1600)
+    assert tr(clip) == "مرحبا بيك"

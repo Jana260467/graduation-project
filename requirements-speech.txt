@@ -2,3 +2,4 @@
 faster-whisper>=1.0   # speech recognition (smoke_test.py)
 sounddevice>=0.4.6    # microphone input for record_session.py (needs PortAudio; bundled on Windows/macOS wheels)
 minio>=7.2            # upload_minio.py -> MinIO bucket speech-raw
+scipy>=1.10           # optional: faster 48k/44.1k -> 16 kHz resampling in record_session.py (numpy fallback built in)

@@ -37,6 +37,9 @@ from typing import Callable
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+from audio_input import (  # noqa: E402
+    format_device_table, input_devices, level_verdict, plan_capture, resample_to, usable_devices_hint,
+)
 from check_recordings import Thresholds, analyse_samples, check_session  # noqa: E402
 from speech_common import (  # noqa: E402
     ALLOWED, CONSENT_RE, OPERATOR_RE, REHEARSAL_SPEAKER, SCRIPT_PATH, SPEAKER_RE, append_metadata,
@@ -53,7 +56,13 @@ class SessionAbort(Exception):
 
 # ---------------------------------------------------------------- audio back ends
 class SoundDeviceRecorder:
-    """Records 16 kHz mono int16 from a sounddevice input until stop() is called or max_s is reached."""
+    """Records mono int16 from a sounddevice input and returns it at 16 kHz.
+
+    The device is opened at 16 kHz when it accepts it. Windows WASAPI / WDM-KS inputs often refuse 16 kHz
+    (PaErrorCode -9997, the Week 1 microphone failure); they are then opened at a rate they accept (their default,
+    usually 48 kHz) and resampled to 16 kHz with an anti-aliasing filter (audio_input.resample_to) before the take
+    is checked or saved. `self.plan` says which way was used; it is stored in the session state.
+    """
 
     def __init__(self, device=None):
         try:
@@ -63,7 +72,11 @@ class SoundDeviceRecorder:
                                "Install it with: pip install -r requirements-speech.txt") from e
         self.sd = sd
         self.device = device
-        sd.check_input_settings(device=device, samplerate=RATE, channels=CHANNELS, dtype="int16")
+        try:
+            self.plan = plan_capture(sd, device)
+        except ValueError as e:  # unknown device number or name
+            raise RuntimeError(f"input device {device!r} not found: {e}. {usable_devices_hint(sd)}") from e
+        self.capture_rate = self.plan.capture_rate
 
     @staticmethod
     def list_devices() -> str:
@@ -72,25 +85,38 @@ class SoundDeviceRecorder:
         except (ImportError, OSError) as e:
             raise RuntimeError(f"sounddevice/PortAudio is not available: {e}. "
                                "Install it with: pip install -r requirements-speech.txt") from e
-        return str(sd.query_devices())
+        return format_device_table(input_devices(sd))
+
+    def _to_16k(self, audio):
+        return resample_to(audio, self.capture_rate, RATE) if self.capture_rate != RATE else audio
 
     def record(self, wait_for_stop: Callable[[], None], max_s: float):
         import numpy as np
 
         chunks = []
+        rate = self.capture_rate
 
         def cb(indata, frames, t, status):  # noqa: ARG001
             chunks.append(indata.copy())
 
-        with self.sd.InputStream(samplerate=RATE, channels=CHANNELS, dtype="int16", device=self.device, callback=cb):
-            wait_for_stop()
+        try:
+            with self.sd.InputStream(samplerate=rate, channels=CHANNELS, dtype="int16", device=self.device,
+                                     callback=cb):
+                wait_for_stop()
+        except self.sd.PortAudioError as e:
+            raise RuntimeError(f"the microphone stopped working ({e}). {usable_devices_hint(self.sd)} "
+                               "Continue with --resume <state file> --device N.") from e
         audio = np.concatenate(chunks)[:, 0] if chunks else np.zeros(0, dtype=np.int16)
-        return audio[: int(max_s * RATE)]
+        return self._to_16k(audio[: int(max_s * rate)])
 
     def record_seconds(self, seconds: float):
-        rec = self.sd.rec(int(seconds * RATE), samplerate=RATE, channels=CHANNELS, dtype="int16", device=self.device)
-        self.sd.wait()
-        return rec[:, 0]
+        try:
+            rec = self.sd.rec(int(seconds * self.capture_rate), samplerate=self.capture_rate, channels=CHANNELS,
+                              dtype="int16", device=self.device)
+            self.sd.wait()
+        except self.sd.PortAudioError as e:
+            raise RuntimeError(f"the microphone could not be opened ({e}). {usable_devices_hint(self.sd)}") from e
+        return self._to_16k(rec[:, 0])
 
 
 # ---------------------------------------------------------------- session state
@@ -112,6 +138,7 @@ class SessionState:
     script_id: str
     script_version: str
     device: str | None = None
+    capture: str = ""  # e.g. "Headset (USB) [Windows WASAPI] - captured at 48000 Hz, resampled to 16 kHz"
     mic_check: dict = field(default_factory=dict)
     turns: dict = field(default_factory=dict)  # turn -> {"status", "file", "duration_s", "qc", ...}
     started_at: str = ""
@@ -207,22 +234,28 @@ class RecordingSession:
                              "Use the on-site data folder, e.g. /data/speech/raw")
 
     def mic_check(self, st: SessionState) -> None:
+        """STEP 5. Blocks on TOO QUIET / TOO LOUD / NO SIGNAL until the operator fixes it or overrides with 'c'
+        (the override is written to the session state). LOW (a little under the protocol window) is allowed."""
         self.say(f"STEP 5 - MICROPHONE CHECK: the speaker reads the first sentence for {MIC_CHECK_S:.0f} s.")
+        plan = getattr(self.recorder, "plan", None)
+        if plan is not None:
+            self.say(f"  input: {plan.describe()}")
         while True:
             self.ask("Press Enter to start the microphone check")
             samples = self.recorder.record_seconds(MIC_CHECK_S)
             s = analyse_samples(samples, RATE, self.th)
-            verdict = "OK"
-            if s["clipping_pct"] / 100 > self.th.max_clip_warn:
-                verdict = "TOO LOUD (clipping): lower the gain"
-            elif s["peak_dbfs"] < self.th.min_peak_dbfs or s["silence_pct"] > 90:
-                verdict = "TOO QUIET: raise the gain or move the microphone closer"
-            self.say(f"  peak {s['peak_dbfs']} dBFS · speech RMS {s['speech_rms_dbfs']} dBFS · "
+            verdict, advice = level_verdict(s, self.th.max_clip_warn)
+            self.say(f"  peak {s['peak_dbfs']} dBFS (target -12 to -6) · speech RMS {s['speech_rms_dbfs']} dBFS · "
                      f"silence {s['silence_pct']}% · clipping {s['clipping_pct']}% -> {verdict}")
-            st.mic_check = {**{k: v for k, v in s.items() if k != "dc"}, "verdict": verdict}
-            if verdict == "OK":
+            for line in advice:
+                self.say(f"    - {line}")
+            st.mic_check = {**{k: v for k, v in s.items() if k != "dc"}, "verdict": verdict, "override": False}
+            if verdict in {"OK", "LOW"}:
                 return
-            if self.ask("Repeat the check? (Enter = yes, 'c' = continue anyway): ").strip().lower() == "c":
+            ans = self.ask("Fix it and repeat the check (Enter), or type 'c' to continue anyway (logged): ")
+            if ans.strip().lower() == "c":
+                st.mic_check["override"] = True
+                self.say("  continuing with a level problem: this is recorded in the session state")
                 return
 
     def record_turn(self, st: SessionState, turn) -> str:
@@ -342,6 +375,7 @@ def finish(st: SessionState, session: RecordingSession, state_path: Path, say=pr
         "turns_skipped": sum(1 for t in st.turns.values() if t["status"] == "skipped"),
         "speech_s": round(sum(t.get("duration_s", 0) for t in recorded), 1),
         "check": report["summary"] if report else None,
+        "capture": st.capture, "mic_check": st.mic_check,
         "rerecord": [r["turn"] for r in rows if r["rerecord_required"] == "yes"],
     }
     (session.out / "sessions" / f"{st.session_id}.summary.json").write_text(
@@ -447,6 +481,11 @@ def main(argv=None, recorder_factory=None, ask=input, say=print) -> int:
             st.save(state_path)
         dev = int(device) if isinstance(device, str) and device.isdigit() else device
         recorder = make_recorder(dev)
+        plan = getattr(recorder, "plan", None)
+        if plan is not None:
+            st.capture = plan.describe()
+            say(f"  microphone: {st.capture}")
+            st.save(state_path)
         session = RecordingSession(a.out, a.script, recorder, ask, say, max_turn_s=a.max_turn_s,
                                    allow_repo_output=False)
         if not a.resume and not a.skip_mic_check:

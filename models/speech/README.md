@@ -8,6 +8,8 @@ Day-to-day workflow and metadata columns: [`docs/speech/README.md`](../../docs/s
 | `speech_common.py` | The shared rules: file names `spk-NNN_tNN.wav`, metadata columns and allowed values, script loading, Git guard |
 | `build_recording_script.py` | Builds `recording-script-v0.json` / `.md` (23 turns, ~9.5 min of speech) from `course/AI201/question_bank/` |
 | `record_session.py` | Guided recording session for the operator (consent gate, pseudonymous ID, mic check, one WAV per turn, pause/resume, metadata, check, summary) |
+| `audio_input.py` | Microphone helpers: opens the device at 16 kHz or at a rate it accepts and resamples to 16 kHz; device table; level verdict with advice |
+| `mic_check.py` | Stand-alone 5 s microphone check (nothing saved by default): device table, level verdict, fix advice |
 | `check_recordings.py` | Read-only audio and metadata quality check; PASS/WARN/FAIL; JSON + CSV reports; configurable thresholds |
 | `upload_minio.py` | Uploads checked PASS files to MinIO `speech-raw`; verifies; never overwrites; credentials from env/secret files |
 | `smoke_test.py` | faster-whisper transcription + WER with jiwer: per-clip S/D/I, configurable Arabic normalisation, JSON + CSV |
@@ -21,6 +23,38 @@ pip install -r requirements-speech.txt                   # recording laptop / Sp
 ```
 
 `sounddevice` needs PortAudio. The Windows and macOS wheels include it; on Ubuntu run `sudo apt install libportaudio2`.
+
+## Microphone check and the Week 1 microphone problem
+
+The Week 1 rehearsal failed on the microphone in two ways. Both are fixed in `audio_input.py`:
+
+| Problem seen | Cause | Fix |
+|---|---|---|
+| `Invalid sample rate [PaErrorCode -9997]`, session stopped | Windows WASAPI / WDM-KS inputs only open at their own rate (48 kHz) | The tool opens 16 kHz when the device accepts it; otherwise it captures at the device's rate and resamples to 16 kHz (anti-aliasing polyphase filter). Files are still WAV 16 kHz mono 16-bit. The session state records which way was used. |
+| Built-in microphone too quiet: peak −25.3 dBFS, WER 100% | Laptop array far from the mouth, input volume low | The microphone check now blocks below −20 dBFS peak (TOO QUIET), says how many dB are missing and what to change. No digital gain is added: the protocol forbids processing. Use the USB headset. |
+
+Before any session, on the recording laptop:
+
+```bash
+python models/speech/mic_check.py --list-devices        # pick the row marked "recommended" (the USB headset)
+python models/speech/mic_check.py --device N            # must say OK (or LOW); TOO QUIET -> follow the advice
+```
+
+Then record the three Week 1 carry-over clips as an operator rehearsal (own voice only) and run the first WER.
+In the session record t01, skip t02 (`s`, it is a free answer), record t03 and t04, then quit (`q`):
+
+```bash
+python models/speech/record_session.py --out D:/speech/week1 --rehearsal --operator OP-1 --room quiet --microphone headset --device N
+python models/speech/week1_references.py --root D:/speech/week1 --turns t01 t03 t04     # read text = reference
+python models/speech/smoke_test.py --clips D:/speech/week1/week1-wer --threads 2 --out eval/results/speech-smoke-week1.json
+```
+
+`--threads 2`: 4 threads ran out of memory on the 15.7 GB laptop. The reference for a read turn is the script text the
+speaker read; hand transcripts (protocol section 8) replace it for the real test set in Week 3.
+
+| File | What it does |
+|---|---|
+| `week1_references.py` | Writes `week1-wer/metadata.csv` for the Week 1 clips with the read script text as reference |
 
 ## Speech recognition and WER (Week 1 test, extended)
 

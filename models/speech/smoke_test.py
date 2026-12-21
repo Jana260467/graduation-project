@@ -42,6 +42,25 @@ def wav_duration_s(path: Path) -> float:
         return w.getnframes() / float(w.getframerate())
 
 
+def read_wav_float(path: Path):
+    """16-bit PCM WAV -> float32 mono in [-1, 1] at 16 kHz, the input faster-whisper expects as an array.
+    A file at another rate is resampled; stereo is reduced to its first channel."""
+    import numpy as np
+
+    with wave.open(str(path), "rb") as w:
+        if w.getsampwidth() != 2:
+            raise wave.Error(f"{w.getsampwidth() * 8}-bit audio: only 16-bit PCM is supported")
+        rate, ch = w.getframerate(), w.getnchannels()
+        x = np.frombuffer(w.readframes(w.getnframes()), dtype="<i2")
+    if ch > 1:
+        x = x.reshape(-1, ch)[:, 0]
+    if rate != 16000:
+        from audio_input import resample_to
+
+        x = resample_to(x, rate, 16000)
+    return x.astype(np.float32) / 32768.0
+
+
 def check_wav_format(path: Path) -> list[str]:
     """Return warnings if a clip is not 16 kHz mono 16-bit (the recording protocol format)."""
     with wave.open(str(path), "rb") as w:
@@ -122,8 +141,11 @@ class WhisperTranscriber:
         self.version = f"faster-whisper-{model}@{faster_whisper.__version__}-{self.device}-{self.compute_type}"
 
     def __call__(self, path: Path) -> str:
-        segments, _info = self.model.transcribe(str(path), language=self.language, beam_size=self.beam_size,
-                                                vad_filter=True)
+        # Decode the protocol WAV ourselves and pass samples: faster-whisper's own decoder calls
+        # av.open(..., metadata_errors=...), which PyAV 15+ rejects ("TypeError: open() got an unexpected keyword
+        # argument 'metadata_errors'"; seen on the Week 1 laptop, 21 Dec 2026).
+        segments, _info = self.model.transcribe(read_wav_float(path), language=self.language,
+                                                beam_size=self.beam_size, vad_filter=True)
         return " ".join(s.text.strip() for s in segments).strip()
 
 
