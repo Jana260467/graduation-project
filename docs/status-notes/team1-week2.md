@@ -33,8 +33,9 @@ Student 2's Week 2 work is in an open pull request (#29, `feature/student2-week2
 
 | Deliverable | Status | Evidence |
 |---|---|---|
-| Requirements v1 signed | ____ | docs/requirements-v1.md |
-| 10 speakers recorded with consent | ____ | MinIO `speech-raw`, docs/speech/ |
+| Requirements v1 signed | Draft ready, **not signed** (workshop Sun 10 Jan, signing Thu 14 Jan) | docs/requirements-v1.md (PR #29) |
+| 10 speakers recorded with consent | **Not started**: tools ready and tested; waits for DPO approval of protocol v0.2, the `speech-raw` key from Student 4 and 10 volunteers | models/speech/, docs/speech/ (PR #29) |
+| Week 1 carry-over 10: three clips, first WER | Microphone problem **fixed in code** (16 kHz refusal → capture at 48 kHz and resample; quiet input blocked with advice); needs the USB headset and three good clips | models/speech/audio_input.py, mic_check.py, tests/test_mic_fix.py |
 
 ## Blockers and risks
 
