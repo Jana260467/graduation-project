@@ -5,7 +5,7 @@ Status: **draft preparation only**. The blueprint grid is derived from the check
 | Work item | Current preparation | Gate before acceptance |
 |---|---|---|
 | Blueprint grid | [`blueprint-grid.csv`](blueprint-grid.csv): 27 current LO/Bloom cells, source trace, blank target counts | SMEs confirm the official outcomes, cells, levels, counts, and rubric links |
-| Search pipeline | No official PDFs/slides are in the repository. The checked-in Markdown course pack is not a substitute for the official materials named in the plan. | Receive approved course files; then implement Docling conversion, page-aware chunks, BGE-M3 embeddings and PostgreSQL vector index |
+| Search pipeline | [`../../ingest/README.md`](../../ingest/README.md) and [`../../ingest/run.py`](../../ingest/run.py) provide Docling conversion, page-traceable chunks, BGE-M3 embeddings, pgvector rebuild and top-five query commands. | Receive approved course files; install dependencies and start PostgreSQL; run the index and record reproducible evidence |
 | Search acceptance | No SME questions or expected passages have been supplied | SMEs provide 20 question/expected-passage pairs; record top-five hit/miss and require at least 16 hits |
 | Chat stub | [`../../models/stubs/chat/README.md`](../../models/stubs/chat/README.md) reuses the existing mock OpenAI-compatible server | Confirm the v1 chat request/response shape with both leads; add recognition, voice and turn-decision fixtures with their owners |
 | Model endpoints | Existing contract #3 v0 and endpoint writer remain the source of the current shape | Tech lead freezes v1; IT confirms real address, authentication, timeouts and limits; do not treat the example IP as verified |
