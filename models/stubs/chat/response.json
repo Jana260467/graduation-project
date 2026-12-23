@@ -1,0 +1,20 @@
+{
+  "id": "cmpl-mock",
+  "object": "chat.completion",
+  "model": "mock/arabic-examiner",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "أهلًا بيك! خلينا نبدأ بسؤال: إمتى يكون بحث A* بيلاقي أقصر مسار؟"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 20,
+    "completion_tokens": 11,
+    "total_tokens": 31
+  }
+}
