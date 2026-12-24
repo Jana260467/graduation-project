@@ -1,6 +1,7 @@
 # Speech recording log — Week 2 (10 of 30 speakers)
 
-**Status on 24 Dec 2026: NO PARTICIPANT HAS BEEN RECORDED.** All 10 slots are planned, not recorded. Operator rehearsal done on 21 Dec 2026 (below).
+**Status on 24 Dec 2026: 0 of 10 full sessions recorded.** All 10 slots are planned, not recorded. Operator rehearsal done on 21 Dec 2026
+(below). A short partial trial with 2 volunteers was done on 24 Dec 2026 (section "Partial trial"); it does not count towards the 10.
 Pseudonyms only. Names, phone numbers and consent forms are kept on site by the DPO-approved owner, never here.
 
 ## Preconditions
@@ -42,6 +43,19 @@ The dialect, age and gender column is the **booking target** for balance (5 F / 
 not information about a real person. Replace it with the speaker's own answers in the tool. If a reserve replaces a
 slot, the reserve gets the next free pseudonym and the replaced slot is marked "did not attend".
 
+## Partial trial — 24 Dec 2026
+
+A test of the recording tool with two volunteers, both stopped early on purpose. **Not a Week 2 session:** the files are kept in
+a separate on-site folder and fill none of the 10 slots. Nothing was uploaded. No spontaneous-answer turn (t15–t22) was recorded.
+
+| Session ID | Turns kept | PASS | WARN | FAIL | Audio (s) | Status |
+|---|---|---|---|---|---|---|
+| RS-20261224-001-01 | 4/23 | 3 | 1 | 0 | 39.2 | stopped |
+| RS-20261224-002-01 | 2/23 | 1 | 1 | 0 | 9.8 | stopped |
+| **Total** | **6/46** | **4** | **2** | **0** | **49.0** | |
+
+Both warnings are turn t01 (too much silence). An earlier attempt the same day (1 turn, FAIL, 97% silence) is excluded.
+
 ## Daily totals
 
 | Day | Booked | Recorded | Turns PASS | WARN | FAIL | Speech (min) | Uploaded files | Notes |
@@ -54,4 +68,5 @@ slot, the reserve gets the next free pseudonym and the replaced slot is marked "
 
 | Date | Issue | Decision | By |
 |---|---|---|---|
+| 24 Dec 2026 | Partial trial: Bluetooth earbuds gave mostly silent takes at first (up to 99% silence) | Use the USB headset required by protocol section 3 for the real sessions | Student 2 |
 | | | | |
