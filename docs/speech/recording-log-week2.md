@@ -1,6 +1,6 @@
 # Speech recording log — Week 2 (10 of 30 speakers)
 
-**Status on 13 Dec 2026: NO RECORDING HAS TAKEN PLACE.** All 10 slots are planned, not recorded.
+**Status on 24 Dec 2026: NO PARTICIPANT HAS BEEN RECORDED.** All 10 slots are planned, not recorded. Operator rehearsal done on 21 Dec 2026 (below).
 Pseudonyms only. Names, phone numbers and consent forms are kept on site by the DPO-approved owner, never here.
 
 ## Preconditions
@@ -8,13 +8,13 @@ Pseudonyms only. Names, phone numbers and consent forms are kept on site by the 
 | Precondition | Owner | Status |
 |---|---|---|
 | Recording protocol v0.2 reviewed by the tech lead | Tech lead | PENDING |
-| DPO approval of the protocol and consent form (approval reference) | DPO | PENDING |
+| DPO approval of the protocol and consent form (approval reference) | DPO | PENDING — request ready: `docs/requests/dpo-request-week2.md` |
 | Retention date and withdrawal contact filled on the consent form | DPO | PENDING |
 | MinIO bucket `speech-raw` with the speech-role policy | Student 3 | PENDING |
-| Speech-role credentials for the upload | Student 4 | PENDING |
+| Speech-role credentials for the upload | Student 4 | PENDING — request ready: `docs/requests/speech-key-request.md` |
 | Room booked (quiet + realistic), headset microphone, laptop with `requirements-speech.txt` | Student 2 | PENDING |
-| Operator rehearsal with `--rehearsal` passed the check | Student 2 | PENDING |
-| 5 + 2 speakers booked for Tuesday, 5 + 2 for Wednesday | Student 2 | PENDING |
+| Operator rehearsal with `--rehearsal` passed the check | Student 2 | **DONE 21 Dec 2026** (laptop microphone, 3 clips OK/WARN, no FAIL; first WER 21.4%, `eval/results/speech-smoke-week1.json`) |
+| 5 + 2 speakers booked for Tuesday, 5 + 2 for Wednesday | Student 2 | PENDING — call ready: `docs/speech/volunteer-call.md` |
 
 ## Slots
 

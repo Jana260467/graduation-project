@@ -52,6 +52,7 @@ If the DPO approval is late, no one is recorded: the sessions move to Wednesday/
 **Level.**
 - Peaks between −12 and −6 dBFS, no clipping.
 - The tool's microphone check (5 s) shows the peak, speech level, silence and clipping. It says TOO LOUD or TOO QUIET.
+- Before each recording day, run `python models/speech/mic_check.py --list-devices` and `--device N` on the headset: it must say OK or LOW. On Windows, a WASAPI device that refuses 16 kHz is captured at 48 kHz and resampled to 16 kHz by the tool (fix for the Week 1 −9997 error); the saved files are still 16 kHz mono 16-bit. Below −20 dBFS peak the session is blocked (TOO QUIET) and the tool says what to change. No digital gain is ever applied.
 
 **Rooms.** Two room types, to match real exams:
 - **quiet**: office or meeting room, door closed.
