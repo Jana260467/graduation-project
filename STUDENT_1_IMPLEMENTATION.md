@@ -132,7 +132,7 @@ tests/test_qgen.py) · `course_materials/` (build script, README, 01–05) · `t
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-python -m pytest                                         # 94 passed
+python -m pytest                                         # all tests pass
 bash scripts/check_all.sh                                # everything CI runs
 ```
 On Spark 1: section 6 of [docs/benchmark-week2.md](docs/benchmark-week2.md).

@@ -22,6 +22,16 @@ The output includes source, page, heading and passage so an answer can cite its 
 
 ## Current run status
 
-No official PDF/slides have been supplied in this checkout, the PostgreSQL Docker engine is unavailable, and the local environment lacks Docling, FlagEmbedding, psycopg and pgvector. Therefore no course index or 20-question search result is claimed. Keep the originals in an approved access-controlled location; do not commit restricted course material or database credentials.
+**No course index and no 20-question search result is claimed yet.** What was rehearsed on 24 Dec 2026:
+
+| Step | Result |
+|---|---|
+| Extraction (Docling 2.159) | Real run on 7 PPTX files made from the AI201 lecture notes: 50 passages, each with its file, slide number and heading |
+| Storage and top-five query (PostgreSQL 16, pgvector 0.6) | Real run: index built and queried |
+| Embeddings (BGE-M3) | **Not run.** The model could not be downloaded there. A simple word-matching stand-in filled the vectors, so the rehearsal says nothing about search quality |
+| PDF files | **Not run.** Docling downloads its layout models on the first PDF |
+| Official course files, 20 SME questions | Not received |
+
+Old `.ppt` files need LibreOffice on the machine; otherwise save them as `.pptx` first. Slides are short, so most passages are below 300 words: a passage never crosses a slide, which keeps the page reference exact. Keep the originals in an approved access-controlled location; do not commit restricted course material or database credentials.
 
 Docling uses `DocumentConverter` and document item provenance; BGE-M3 uses its dense multilingual encoder; pgvector stores and ranks vectors with cosine distance. See [Docling](https://docling.org/doc/), [FlagEmbedding BGE-M3 examples](https://github.com/FlagOpen/FlagEmbedding/blob/master/examples/inference/embedder/encoder_only/m3_single_device.py), and [pgvector-python](https://github.com/pgvector/pgvector-python).
