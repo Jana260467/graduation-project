@@ -2,5 +2,6 @@
 jsonschema>=4.21
 requests>=2.31
 jiwer>=3.0
+numpy>=1.26          # audio checks in models/speech (Student 2)
 pytest>=8.0
 livekit-api>=1.0

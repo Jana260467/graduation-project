@@ -1,0 +1,222 @@
+{
+  "script_id": "AI201-SPEECH-REC-SCRIPT",
+  "version": "0.1.0",
+  "status": "draft - question items are team drafts awaiting expert review",
+  "format": {
+    "sample_rate": 16000,
+    "channels": 1,
+    "sample_width_bits": 16,
+    "one_file_per_turn": true
+  },
+  "file_name_pattern": "spk-NNN_tNN.wav",
+  "target_total_s": 574,
+  "turns": [
+    {
+      "turn": "t01",
+      "style": "read",
+      "prompt_ar": "اقرأ الجملة دي بصوت عادي: «النهارده هنتكلم عن الذكاء الاصطناعي والبحث والتعلم الآلي».",
+      "prompt_en": "Read this sentence in a normal voice (microphone check sentence).",
+      "item_id": null,
+      "source": "team-written prompt (not course material)",
+      "target_s": 10
+    },
+    {
+      "turn": "t02",
+      "style": "free",
+      "prompt_ar": "من غير ما تقول اسمك: احكي لنا في كام جملة إنت بتدرس إيه وفي سنة كام.",
+      "prompt_en": "Without saying your name: in a few sentences, what do you study and in which year?",
+      "item_id": null,
+      "source": "team-written prompt (not course material)",
+      "target_s": 40
+    },
+    {
+      "turn": "t03",
+      "style": "read",
+      "prompt_ar": "اكتب توصيف PEAS لمساعد ذكي بيرد على أسئلة الطلاب على موقع الكلية.",
+      "prompt_en": "Read the question aloud: Write the PEAS description of a smart assistant answering students' questions on the faculty website.",
+      "item_id": "AI201-LO01-B3-0002",
+      "source": "course/AI201/question_bank/AI201-LO01-B3-0002.json",
+      "target_s": 12
+    },
+    {
+      "turn": "t04",
+      "style": "read",
+      "prompt_ar": "ليه بنعتبر البحث بالعمق أولًا (DFS) غير كامل؟",
+      "prompt_en": "Read the question aloud: Why is depth-first search not complete?",
+      "item_id": "AI201-LO02-B2-0004",
+      "source": "course/AI201/question_bank/AI201-LO02-B2-0004.json",
+      "target_s": 12
+    },
+    {
+      "turn": "t05",
+      "style": "read",
+      "prompt_ar": "صُغ مسألة اللغز الثماني كمسألة بحث: الحالة، الأفعال، نموذج الانتقال، اختبار الهدف، والتكلفة.",
+      "prompt_en": "Read the question aloud: Formulate the 8-puzzle as a search problem: state, actions, transition model, goal test, cost.",
+      "item_id": "AI201-LO02-B3-0005",
+      "source": "course/AI201/question_bank/AI201-LO02-B3-0005.json",
+      "target_s": 12
+    },
+    {
+      "turn": "t06",
+      "style": "read",
+      "prompt_ar": "إيه معنى إن الدالة الاستدلالية (heuristic) تكون مقبولة admissible؟",
+      "prompt_en": "Read the question aloud: What does it mean for a heuristic to be admissible?",
+      "item_id": "AI201-LO03-B1-0007",
+      "source": "course/AI201/question_bank/AI201-LO03-B1-0007.json",
+      "target_s": 12
+    },
+    {
+      "turn": "t07",
+      "style": "read",
+      "prompt_ar": "في اللغز الثماني، ليه مجموع مسافات مانهاتن أفضل من عدد البلاطات في غير مكانها؟",
+      "prompt_en": "Read the question aloud: In the 8-puzzle, why is the sum of Manhattan distances better than the number of misplaced tiles?",
+      "item_id": "AI201-LO03-B4-0009",
+      "source": "course/AI201/question_bank/AI201-LO03-B4-0009.json",
+      "target_s": 12
+    },
+    {
+      "turn": "t08",
+      "style": "read",
+      "prompt_ar": "مرض نسبته 1% والاختبار بيكشفه 90% وبيدي إيجابي كاذب 5%. شخص نتيجته إيجابية: احتمال إنه مريض كام تقريبًا؟",
+      "prompt_en": "Read the question aloud: Disease 1%, sensitivity 90%, false positive 5%. Positive test: probability of disease?",
+      "item_id": "AI201-LO04-B3-0011",
+      "source": "course/AI201/question_bank/AI201-LO04-B3-0011.json",
+      "target_s": 12
+    },
+    {
+      "turn": "t09",
+      "style": "read",
+      "prompt_ar": "افتراض الاستقلال في naive Bayes غالبًا غلط، ومع ذلك بيشتغل كويس في تصنيف الرسائل. ليه؟ وإيه فايدة التنعيم (smoothing)؟",
+      "prompt_en": "Read the question aloud: Naive Bayes' independence assumption is usually false yet it works for spam. Why? What does smoothing do?",
+      "item_id": "AI201-LO04-B4-0012",
+      "source": "course/AI201/question_bank/AI201-LO04-B4-0012.json",
+      "target_s": 12
+    },
+    {
+      "turn": "t10",
+      "style": "read",
+      "prompt_ar": "عندك 1000 عملية منها 10 احتيال. موديل بيقول دايمًا «مش احتيال». دقته كام؟ وليه المقياس ده مضلل هنا؟",
+      "prompt_en": "Read the question aloud: 1,000 transactions, 10 fraud; a model always says 'not fraud'. Accuracy? Why misleading?",
+      "item_id": "AI201-LO05-B3-0014",
+      "source": "course/AI201/question_bank/AI201-LO05-B3-0014.json",
+      "target_s": 12
+    },
+    {
+      "turn": "t11",
+      "style": "read",
+      "prompt_ar": "زميلك عمل scaling للبيانات كلها وبعدين قسمها تدريب واختبار، وطلعت النتيجة ممتازة. تقيّم الطريقة دي إزاي؟ وإيه اللي تعمله بدالها؟",
+      "prompt_en": "Read the question aloud: A colleague scaled the whole dataset before splitting and got great results. Evaluate this and propose a fix.",
+      "item_id": "AI201-LO05-B5-0015",
+      "source": "course/AI201/question_bank/AI201-LO05-B5-0015.json",
+      "target_s": 12
+    },
+    {
+      "turn": "t12",
+      "style": "read",
+      "prompt_ar": "وزن قيمته 0.5 والمشتقة ∂L/∂w = 0.2 ومعدل التعلم 0.1. الوزن الجديد كام؟ ولو معدل التعلم كبير جدًا يحصل إيه؟",
+      "prompt_en": "Read the question aloud: w=0.5, dL/dw=0.2, learning rate 0.1. New weight? What if the learning rate is too large?",
+      "item_id": "AI201-LO06-B3-0017",
+      "source": "course/AI201/question_bank/AI201-LO06-B3-0017.json",
+      "target_s": 12
+    },
+    {
+      "turn": "t13",
+      "style": "read",
+      "prompt_ar": "خسارة التدريب بتقل لكن خسارة التحقق بدأت تزيد بعد الحقبة العاشرة. حلّل اللي بيحصل واقترح حلين.",
+      "prompt_en": "Read the question aloud: Training loss falls but validation loss rises after epoch 10. Analyse and propose two remedies.",
+      "item_id": "AI201-LO06-B4-0018",
+      "source": "course/AI201/question_bank/AI201-LO06-B4-0018.json",
+      "target_s": 12
+    },
+    {
+      "turn": "t14",
+      "style": "read",
+      "prompt_ar": "نظام بيقبل طلبات قروض بنفس النسبة لكل المجموعات، لكن معدل الإيجابيات الصحيحة مختلف بينهم. هل النظام عادل؟ قيّم.",
+      "prompt_en": "Read the question aloud: A loan system has equal approval rates across groups but different true-positive rates. Is it fair? Evaluate.",
+      "item_id": "AI201-LO07-B5-0020",
+      "source": "course/AI201/question_bank/AI201-LO07-B5-0020.json",
+      "target_s": 12
+    },
+    {
+      "turn": "t15",
+      "style": "spontaneous",
+      "prompt_ar": "جاوب على السؤال ده بكلامك (حوالي 40 ثانية): إيه الفرق بين الوكيل العقلاني والوكيل اللي يعرف كل حاجة؟ وضّح بمثال.",
+      "prompt_en": "Answer in your own words (~40 s): What is the difference between a rational agent and an omniscient one? Give an example.",
+      "item_id": "AI201-LO01-B2-0001",
+      "source": "course/AI201/question_bank/AI201-LO01-B2-0001.json",
+      "target_s": 40
+    },
+    {
+      "turn": "t16",
+      "style": "spontaneous",
+      "prompt_ar": "جاوب على السؤال ده بكلامك (حوالي 40 ثانية): لو المساحة كبيرة جدًا وعمق الحل مش معروف، تختار BFS ولا التعميق التكراري؟ وليه؟",
+      "prompt_en": "Answer in your own words (~40 s): Huge search space, unknown solution depth: BFS or iterative deepening? Why?",
+      "item_id": "AI201-LO02-B4-0006",
+      "source": "course/AI201/question_bank/AI201-LO02-B4-0006.json",
+      "target_s": 40
+    },
+    {
+      "turn": "t17",
+      "style": "spontaneous",
+      "prompt_ar": "جاوب على السؤال ده بكلامك (حوالي 40 ثانية): احسب f(n) لعقدة تكلفتها من البداية 5 والتقدير الاستدلالي ليها 3. وإيه اللي بيعمله A* بالقيمة دي؟",
+      "prompt_en": "Answer in your own words (~40 s): Compute f(n) for a node with g=5 and h=3. What does A* do with this value?",
+      "item_id": "AI201-LO03-B3-0008",
+      "source": "course/AI201/question_bank/AI201-LO03-B3-0008.json",
+      "target_s": 40
+    },
+    {
+      "turn": "t18",
+      "style": "spontaneous",
+      "prompt_ar": "جاوب على السؤال ده بكلامك (حوالي 40 ثانية): اشرح بكلامك الفرق بين الاحتمال القبلي والاحتمال البعدي في قاعدة بايز.",
+      "prompt_en": "Answer in your own words (~40 s): Explain the difference between prior and posterior in Bayes' rule.",
+      "item_id": "AI201-LO04-B2-0010",
+      "source": "course/AI201/question_bank/AI201-LO04-B2-0010.json",
+      "target_s": 40
+    },
+    {
+      "turn": "t19",
+      "style": "spontaneous",
+      "prompt_ar": "جاوب على السؤال ده بكلامك (حوالي 40 ثانية): إيه الفرق بين فرط التخصيص ونقص التخصيص؟ وإزاي تعرف كل واحد من أخطاء التدريب والاختبار؟",
+      "prompt_en": "Answer in your own words (~40 s): Difference between over- and under-fitting, and how to spot each from training/test error?",
+      "item_id": "AI201-LO05-B2-0013",
+      "source": "course/AI201/question_bank/AI201-LO05-B2-0013.json",
+      "target_s": 40
+    },
+    {
+      "turn": "t20",
+      "style": "spontaneous",
+      "prompt_ar": "جاوب على السؤال ده بكلامك (حوالي 40 ثانية): ليه البيرسبترون الواحد ما يقدرش يتعلم دالة XOR؟",
+      "prompt_en": "Answer in your own words (~40 s): Why can't a single perceptron learn XOR?",
+      "item_id": "AI201-LO06-B2-0016",
+      "source": "course/AI201/question_bank/AI201-LO06-B2-0016.json",
+      "target_s": 40
+    },
+    {
+      "turn": "t21",
+      "style": "spontaneous",
+      "prompt_ar": "جاوب على السؤال ده بكلامك (حوالي 40 ثانية): اذكر مصدرين للانحياز في أنظمة الذكاء الاصطناعي مع مثال لكل واحد.",
+      "prompt_en": "Answer in your own words (~40 s): Name two sources of bias in AI systems with an example of each.",
+      "item_id": "AI201-LO07-B2-0019",
+      "source": "course/AI201/question_bank/AI201-LO07-B2-0019.json",
+      "target_s": 40
+    },
+    {
+      "turn": "t22",
+      "style": "spontaneous",
+      "prompt_ar": "جاوب على السؤال ده بكلامك (حوالي 40 ثانية): صنّف بيئة الامتحان الشفهي من حيث: قابلية الملاحظة، والحتمية، وهل هي متسلسلة ولا عرضية، وبرّر كل اختيار.",
+      "prompt_en": "Answer in your own words (~40 s): Classify the oral-exam environment: observability, determinism, episodic vs sequential. Justify each.",
+      "item_id": "AI201-LO01-B4-0003",
+      "source": "course/AI201/question_bank/AI201-LO01-B4-0003.json",
+      "target_s": 40
+    },
+    {
+      "turn": "t23",
+      "style": "free",
+      "prompt_ar": "اتكلم لمدة دقيقة عن مشروع أو مادة عجبتك في دراستك، ومن غير أسماء أشخاص.",
+      "prompt_en": "Talk for about a minute about a project or course you liked, without naming people.",
+      "item_id": null,
+      "source": "team-written prompt (not course material)",
+      "target_s": 60
+    }
+  ]
+}
