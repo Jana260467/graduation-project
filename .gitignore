@@ -10,6 +10,7 @@ clips/
 recordings/
 consent/
 **/metadata.csv
+**/transcripts.csv
 !docs/**/metadata.example.csv
 
 # Secrets

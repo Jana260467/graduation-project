@@ -1,0 +1,6 @@
+{
+  "model": "stub/arabic-tts",
+  "input": "أهلًا بيك. هنبدأ بسؤال عن البحث الاستدلالي.",
+  "voice": "default",
+  "response_format": "wav"
+}

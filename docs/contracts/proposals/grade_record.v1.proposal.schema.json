@@ -1,0 +1,337 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-examiner.local/contracts/grade_record.v1.proposal.schema.json",
+  "title": "Contract #2 - Grade record v1 PROPOSAL (not in force until the tech lead approves)",
+  "description": "The grade the grading council gives one student answer (or one whole session) against a rubric, with evidence quotes from the transcript. Produced by the grading council (Team 1), stored with the session record (#5). Changes from v0 and the reasons: docs/week3/grading-design.md. Cross-field rules: eval/harness/grade_checks.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "version",
+    "grade_id",
+    "session_id",
+    "scope",
+    "rubric_id",
+    "criteria",
+    "total",
+    "weighted_score",
+    "confidence",
+    "flags",
+    "council",
+    "graded_at"
+  ],
+  "properties": {
+    "contract": {
+      "const": "grade_record"
+    },
+    "version": {
+      "const": "1.0.0"
+    },
+    "grade_id": {
+      "type": "string",
+      "pattern": "^GRD-[0-9]{8}-[A-Z0-9]{6}-[0-9]{2}$"
+    },
+    "session_id": {
+      "type": "string",
+      "pattern": "^SES-[0-9]{8}-[A-Z0-9]{6}$"
+    },
+    "scope": {
+      "enum": [
+        "item",
+        "session"
+      ],
+      "description": "Grade for one question item or for the whole session"
+    },
+    "item_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{2,6}[0-9]{0,4}-LO[0-9]{2}-B[1-6]-[0-9]{4}$"
+    },
+    "rubric_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]+-ORAL-RUBRIC-v[0-9]+$"
+    },
+    "criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "criterion_id",
+          "score",
+          "max_score",
+          "confidence",
+          "evidence_quotes"
+        ],
+        "properties": {
+          "criterion_id": {
+            "type": "string",
+            "pattern": "^C[0-9]{1,2}$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "max_score": {
+            "const": 4
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "evidence_quotes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "turn_index",
+                "quote"
+              ],
+              "properties": {
+                "turn_index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Verbatim words from the transcript"
+                }
+              }
+            }
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Grader agreement x weakest ASR confidence of the quoted turns"
+          }
+        }
+      }
+    },
+    "total": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "score",
+        "max_score"
+      ],
+      "properties": {
+        "score": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_score": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "description": "Unweighted sum of the criterion scores"
+    },
+    "weighted_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Sum of weight x score / 4, with the rubric weights. This is the advisory mark"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Lowest criterion confidence, 0-1"
+    },
+    "flags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "needs_human_review",
+          "council_disagreement",
+          "low_asr_confidence",
+          "off_topic",
+          "no_answer",
+          "possible_integrity_issue",
+          "technical_problem"
+        ]
+      }
+    },
+    "council": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "council_version",
+        "members"
+      ],
+      "properties": {
+        "council_version": {
+          "type": "string",
+          "description": "Version of the council setup (models + prompts + rules)"
+        },
+        "members": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role",
+              "model_id",
+              "criteria_scores"
+            ],
+            "properties": {
+              "role": {
+                "enum": [
+                  "chair",
+                  "member"
+                ]
+              },
+              "model_id": {
+                "type": "string"
+              },
+              "initial_total": {
+                "type": "number"
+              },
+              "final_total": {
+                "type": "number"
+              },
+              "prompt_version": {
+                "type": "string"
+              },
+              "criteria_scores": {
+                "type": "object",
+                "minProperties": 1,
+                "description": "This member's independent scores before deliberation",
+                "propertyNames": {
+                  "pattern": "^C[0-9]{1,2}$"
+                },
+                "additionalProperties": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                }
+              }
+            }
+          }
+        },
+        "deliberation_rounds": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "human_review": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "reviewer_role": {
+          "type": "string"
+        },
+        "final_total": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string"
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "decision": {
+          "enum": [
+            "accepted",
+            "changed",
+            "rejected"
+          ]
+        },
+        "final_criteria": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "criterion_id",
+              "score"
+            ],
+            "properties": {
+              "criterion_id": {
+                "type": "string",
+                "pattern": "^C[0-9]{1,2}$"
+              },
+              "score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "reviewer_role",
+        "decision",
+        "reviewed_at"
+      ]
+    },
+    "graded_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "scope": {
+            "const": "item"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "item_id"
+        ],
+        "properties": {
+          "item_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "not": {
+          "properties": {
+            "flags": {
+              "contains": {
+                "const": "no_answer"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "criteria": {
+            "items": {
+              "properties": {
+                "evidence_quotes": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
