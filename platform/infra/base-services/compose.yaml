@@ -1,0 +1,93 @@
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE:-postgres:16}
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: ai_examiner
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_admin
+    ports:
+      - "${LAN_IP:?Set an approved LAN or loopback IP}:${POSTGRES_PORT:-5432}:5432"
+    secrets:
+      - pg_admin
+      - keycloak_db
+    volumes:
+      - pg:/var/lib/postgresql/data
+      - ./init-keycloak-db.sh:/docker-entrypoint-initdb.d/10-keycloak-db.sh:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "ai_examiner"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+  minio:
+    image: ${MINIO_IMAGE:-ai-examiner/minio:week2}
+    restart: unless-stopped
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER_FILE: /run/secrets/minio_user
+      MINIO_ROOT_PASSWORD_FILE: /run/secrets/minio_password
+    ports:
+      - "${LAN_IP:?Set an approved LAN or loopback IP}:${MINIO_PORT:-9000}:9000"
+      - "${LAN_IP:?Set an approved LAN or loopback IP}:${MINIO_CONSOLE_PORT:-9001}:9001"
+    secrets:
+      - minio_user
+      - minio_password
+    volumes:
+      - objects:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9000/minio/health/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  keycloak:
+    image: ${KEYCLOAK_IMAGE:-quay.io/keycloak/keycloak:26.8.3}
+    restart: unless-stopped
+    entrypoint: ["/bin/bash", "/opt/keycloak/week2-entrypoint.sh"]
+    command: ["start-dev"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_HEALTH_ENABLED: "true"
+      KC_METRICS_ENABLED: "true"
+    ports:
+      - "${LAN_IP:?Set an approved LAN or loopback IP}:${KEYCLOAK_PORT:-8080}:8080"
+    secrets:
+      - keycloak_db
+      - keycloak_admin
+    volumes:
+      - ./keycloak-entrypoint.sh:/opt/keycloak/week2-entrypoint.sh:ro
+    healthcheck:
+      test:
+        - CMD
+        - /bin/bash
+        - -ec
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/9000;
+          printf 'GET /health/ready HTTP/1.0\r\nHost: localhost\r\n\r\n' >&3;
+          read -r status <&3;
+          [[ "$$status" == HTTP/*" 200 "* ]]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 45s
+
+volumes:
+  pg:
+  objects:
+
+secrets:
+  pg_admin:
+    file: ${SECRETS_DIR:?Set an absolute secret directory}/pg_admin
+  keycloak_db:
+    file: ${SECRETS_DIR:?Set an absolute secret directory}/keycloak_db
+  keycloak_admin:
+    file: ${SECRETS_DIR:?Set an absolute secret directory}/keycloak_admin
+  minio_user:
+    file: ${SECRETS_DIR:?Set an absolute secret directory}/minio_user
+  minio_password:
+    file: ${SECRETS_DIR:?Set an absolute secret directory}/minio_password

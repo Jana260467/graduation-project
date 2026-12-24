@@ -1,0 +1,4 @@
+/platform/infra/base-services/*.sh text eol=lf
+/platform/infra/backup/*.sh text eol=lf
+/platform/serving/serve-vllm.sh text eol=lf
+/docs/reports/student3-week2-technical-report.pdf binary

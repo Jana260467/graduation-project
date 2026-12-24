@@ -1,0 +1,11 @@
+[Unit]
+Description=AI Examiner health checks (one run)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ai-examiner-health
+StateDirectory=ai-examiner-health
+ExecStart=/usr/bin/python3 /opt/ai-examiner/platform/monitoring/healthcheck.py --config /etc/ai-examiner/health.json --state /var/lib/ai-examiner-health
+SuccessExitStatus=0 1

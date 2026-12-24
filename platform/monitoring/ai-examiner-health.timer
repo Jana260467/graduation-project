@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the AI Examiner health checks every minute
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=1min
+AccuracySec=5s
+Unit=ai-examiner-health.service
+
+[Install]
+WantedBy=timers.target

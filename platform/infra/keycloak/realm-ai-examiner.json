@@ -1,0 +1,39 @@
+{
+  "realm": "ai-examiner",
+  "displayName": "AI Examiner (Week 2, development)",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": false,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": false,
+  "bruteForceProtected": true,
+  "accessTokenLifespan": 300,
+  "roles": {
+    "realm": [
+      {"name": "examinee", "description": "A student taking an oral exam. Sees only their own session."},
+      {"name": "examiner", "description": "A human examiner. Reviews AI grade proposals and decides the mark."},
+      {"name": "admin", "description": "Project administrator. Manages items, sessions and accounts. Not a grader."}
+    ]
+  },
+  "groups": [
+    {"name": "examinees", "realmRoles": ["examinee"]},
+    {"name": "examiners", "realmRoles": ["examiner"]},
+    {"name": "admins", "realmRoles": ["admin"]}
+  ],
+  "users": [
+    {"username": "test-examinee-01", "enabled": true, "groups": ["/examinees"], "requiredActions": [],
+     "attributes": {"purpose": ["week2-test"]}},
+    {"username": "test-examiner-01", "enabled": true, "groups": ["/examiners"], "requiredActions": [],
+     "attributes": {"purpose": ["week2-test"]}},
+    {"username": "test-admin-01", "enabled": true, "groups": ["/admins"], "requiredActions": [],
+     "attributes": {"purpose": ["week2-test"]}}
+  ],
+  "clients": [
+    {"clientId": "ai-examiner-web", "name": "AI Examiner web app (dev)", "enabled": true, "publicClient": true,
+     "standardFlowEnabled": true, "directAccessGrantsEnabled": true, "implicitFlowEnabled": false,
+     "redirectUris": ["http://localhost:*/*"], "webOrigins": ["+"],
+     "attributes": {"pkce.code.challenge.method": "S256"}}
+  ],
+  "_comment_secrets": "No passwords or client secrets in this file. Set test passwords on site with set-test-passwords.sh (values from the secret folder)."
+}

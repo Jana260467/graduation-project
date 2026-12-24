@@ -1,0 +1,11 @@
+{
+  "_comment": "Copy to /etc/ai-examiner/health.json and fill the addresses IT approved. No secrets here: the webhook URL lives in the file named by alert_webhook_file (owner-only, outside Git).",
+  "timeout_s": 5,
+  "alert_webhook_file": "/etc/ai-examiner/int-channel-webhook",
+  "targets": [
+    {"name": "vllm-spark1", "type": "http", "url": "http://SPARK1_ADDRESS:8000/health"},
+    {"name": "postgres", "type": "tcp", "host": "X86_ADDRESS", "port": 5432},
+    {"name": "minio", "type": "http", "url": "http://X86_ADDRESS:9000/minio/health/ready"},
+    {"name": "keycloak", "type": "http", "url": "http://X86_ADDRESS:8080/realms/ai-examiner/.well-known/openid-configuration"}
+  ]
+}
