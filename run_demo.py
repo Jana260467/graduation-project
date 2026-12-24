@@ -27,9 +27,9 @@ def run(args, cwd=ROOT):
 
 def step(title, say, files, commands, expect_code=0):
     print("\n" + "=" * 78 + f"\n{title}\n" + "=" * 78 + f"\nSAY: {say}", flush=True)
-    code = shutil.which("code")
+    code = shutil.which("code.cmd" if os.name == "nt" else "code")
     if code and files and PAUSE:
-        subprocess.run([code, "-r", *[str(ROOT / f) for f in files]], cwd=ROOT)
+        subprocess.run([code, "-r", *[str(ROOT / f) for f in files]], cwd=ROOT, stdin=subprocess.DEVNULL)
     ok = all([run(c, cwd) == expect_code for c, cwd in commands])
     if commands:
         results.append((title, ok))
