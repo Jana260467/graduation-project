@@ -81,7 +81,8 @@ def build() -> dict[Path, str]:
     out: dict[Path, str] = {}
 
     # ---------------------------------------------------------------- 01 inventory
-    files = sorted(p for p in course.COURSE_DIR.rglob("*") if p.is_file())
+    # Sort by POSIX path text, not Path ordering, which is case-insensitive on Windows.
+    files = sorted((p for p in course.COURSE_DIR.rglob("*") if p.is_file()), key=lambda p: p.as_posix())
     d1 = HERE / "01_original_course_files"
     lines = [GEN, "", "# Inventory of the original AI201 course files", "",
              f"{len(files)} files in [`course/AI201/`]({link('course/AI201', d1)}). They are the original course package "
@@ -92,7 +93,10 @@ def build() -> dict[Path, str]:
         kind = ("lecture notes" if "/lectures/" in r else "question item (contract #4)" if "/question_bank/" in r and f.suffix == ".json"
                 else "syllabus" if f.name == "syllabus.md" else "rubric" if f.name.startswith("rubric") else
                 "exam blueprint" if "blueprint" in f.name else "glossary" if "glossary" in f.name else "index / readme")
-        lines.append(f"| [{r}]({link(r, d1)}) | {kind} | {f.stat().st_size} | `{hashlib.sha256(f.read_bytes()).hexdigest()[:16]}` |")
+        # Git may check text files out with CRLF on Windows. Inventory the
+        # repository's canonical LF content so this output is stable across OSes.
+        payload = f.read_bytes().replace(b"\r\n", b"\n")
+        lines.append(f"| [{r}]({link(r, d1)}) | {kind} | {len(payload)} | `{hashlib.sha256(payload).hexdigest()[:16]}` |")
     out[d1 / "FILE_INVENTORY.md"] = "\n".join(lines) + "\n"
 
     # ---------------------------------------------------------------- 02 outline
