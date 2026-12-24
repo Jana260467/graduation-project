@@ -1,0 +1,73 @@
+{
+  "schema": "qgen_item",
+  "schema_version": "0.1.0",
+  "item_id": "AI201-LO05-B5-0026",
+  "course_id": "AI201",
+  "blueprint_cell": {
+    "cell_id": "AI201-LO05-B5",
+    "outcome_id": "LO05",
+    "outcome_text": "Train, evaluate and compare supervised learning models; diagnose over- and under-fitting",
+    "bloom_level": 5,
+    "bloom_name": "evaluate",
+    "topic": "Unit 5 – Supervised learning and model evaluation"
+  },
+  "question": {
+    "ar": "استخدم طالب خوارزمية k-NN مع k=1 على بيانات فيها عمود الدخل بالجنيه وعمود العمر بالسنوات دون أي تحجيم للخصائص، وحصل على دقة 100% على بيانات التدريب. ما تقييمك لهذه النتيجة؟",
+    "en": "A student used k-NN with k=1 on data with income in pounds and age in years, without scaling, and got 100% training accuracy. How do you evaluate this result?"
+  },
+  "expected_points": [
+    {
+      "point_id": "P1",
+      "text": "With k=1 every training point is its own nearest neighbour, so 100% training accuracy says nothing; k=1 is noisy and over-fits.",
+      "weight": 0.35,
+      "required": true
+    },
+    {
+      "point_id": "P2",
+      "text": "Without scaling, income (largest range) dominates the distance and age is almost ignored.",
+      "weight": 0.35,
+      "required": true
+    },
+    {
+      "point_id": "P3",
+      "text": "Judge on held-out data, scale the features and try a larger k.",
+      "weight": 0.3,
+      "required": true
+    }
+  ],
+  "follow_ups": [
+    {
+      "follow_up_id": "F1",
+      "ar": "وماذا يحدث إذا بالغنا في زيادة قيمة k؟",
+      "en": "What happens if k is made very large?",
+      "purpose": "extend",
+      "targets_points": [
+        "P1"
+      ]
+    }
+  ],
+  "rubric_criteria": [
+    {
+      "criterion_id": "C1",
+      "focus": "Identifies both problems: meaningless training accuracy with k=1 and the unscaled distance."
+    },
+    {
+      "criterion_id": "C2",
+      "focus": "Justifies the verdict and proposes concrete fixes."
+    }
+  ],
+  "source": {
+    "document": "course/AI201/lectures/05-supervised-learning.md",
+    "location": "§5.3 k-nearest neighbours",
+    "quote": "Small k → noisy, over-fits; large k → smooth, may under-fit. Features must be scaled, otherwise the feature with the largest range dominates the distance.",
+    "page": null
+  },
+  "status": "draft",
+  "author": {
+    "kind": "model",
+    "id": "claude-opus-5-5 (development-session trial, not an on-site model)",
+    "prompt_version": "qgen-prompt-0.1"
+  },
+  "item_version": "0.1.0",
+  "created_at": "2026-12-18T12:36:45Z"
+}

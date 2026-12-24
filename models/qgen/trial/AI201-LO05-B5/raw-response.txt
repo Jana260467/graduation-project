@@ -1,0 +1,44 @@
+{"items": [
+{"question": {"ar": "جرّب زميلك عشرين نموذجًا واختار الذي حقّق أعلى دقة على مجموعة الاختبار، ثم أعلن هذه الدقة نتيجةً نهائية للنموذج. قيّم هذا الإجراء، وما الذي كان ينبغي فعله بدلًا منه؟", "en": "A colleague tried twenty models, picked the one with the highest test-set accuracy and reported that accuracy as the final result. Evaluate this procedure and say what should have been done instead."},
+ "expected_points": [
+  {"point_id": "P1", "text": "The test set was used many times to choose the model, so the reported accuracy is over-optimistic; the test set should be used once, at the end.", "weight": 0.4, "required": true},
+  {"point_id": "P2", "text": "Model selection should use a validation set or k-fold cross-validation.", "weight": 0.35, "required": true},
+  {"point_id": "P3", "text": "Only the finally chosen model is then measured once on the untouched test set.", "weight": 0.25, "required": false}
+ ],
+ "follow_ups": [
+  {"follow_up_id": "F1", "ar": "ولو كانت البيانات قليلة جدًا، كيف تجعل تقدير الأداء أكثر موثوقية؟", "en": "If data is very scarce, how do you make the performance estimate more reliable?", "purpose": "probe_missing_point", "targets_points": ["P2"]}
+ ],
+ "rubric_criteria": [
+  {"criterion_id": "C2", "focus": "Gives a verdict and justifies it by explaining why repeated use of the test set biases the estimate."},
+  {"criterion_id": "C3", "focus": "Distinguishes training, validation and test sets correctly."}
+ ],
+ "source": {"document": "course/AI201/lectures/05-supervised-learning.md", "location": "§5.5 Evaluating a model honestly", "quote": "Split into training / validation / test. The test set is used once, at the end."}},
+{"question": {"ar": "استخدم طالب خوارزمية k-NN مع k=1 على بيانات فيها عمود الدخل بالجنيه وعمود العمر بالسنوات دون أي تحجيم للخصائص، وحصل على دقة 100% على بيانات التدريب. ما تقييمك لهذه النتيجة؟", "en": "A student used k-NN with k=1 on data with income in pounds and age in years, without scaling, and got 100% training accuracy. How do you evaluate this result?"},
+ "expected_points": [
+  {"point_id": "P1", "text": "With k=1 every training point is its own nearest neighbour, so 100% training accuracy says nothing; k=1 is noisy and over-fits.", "weight": 0.35, "required": true},
+  {"point_id": "P2", "text": "Without scaling, income (largest range) dominates the distance and age is almost ignored.", "weight": 0.35, "required": true},
+  {"point_id": "P3", "text": "Judge on held-out data, scale the features and try a larger k.", "weight": 0.3, "required": true}
+ ],
+ "follow_ups": [
+  {"follow_up_id": "F1", "ar": "وماذا يحدث إذا بالغنا في زيادة قيمة k؟", "en": "What happens if k is made very large?", "purpose": "extend", "targets_points": ["P1"]}
+ ],
+ "rubric_criteria": [
+  {"criterion_id": "C1", "focus": "Identifies both problems: meaningless training accuracy with k=1 and the unscaled distance."},
+  {"criterion_id": "C2", "focus": "Justifies the verdict and proposes concrete fixes."}
+ ],
+ "source": {"document": "course/AI201/lectures/05-supervised-learning.md", "location": "§5.3 k-nearest neighbours", "quote": "Small k → noisy, over-fits; large k → smooth, may under-fit. Features must be scaled, otherwise the feature with the largest range dominates the distance."}},
+{"question": {"ar": "يقول زميلك: «شجرة القرار الأعمق أفضل دائمًا لأنها تحقق خطأ تدريب أقل». هل توافق على هذا الادعاء؟ علّل حكمك.", "en": "A colleague says: 'A deeper decision tree is always better because it has lower training error.' Do you agree? Justify your verdict."},
+ "expected_points": [
+  {"point_id": "P1", "text": "Disagree: deep trees memorise noise and over-fit; low training error can come with high test error.", "weight": 0.4, "required": true},
+  {"point_id": "P2", "text": "The model must be judged on validation/test error (generalisation), not training error.", "weight": 0.35, "required": true},
+  {"point_id": "P3", "text": "Remedy: prune or limit the depth.", "weight": 0.25, "required": false}
+ ],
+ "follow_ups": [
+  {"follow_up_id": "F1", "ar": "كيف تختار عمق الشجرة المناسب عمليًا؟", "en": "How would you choose a suitable depth in practice?", "purpose": "probe_missing_point", "targets_points": ["P2", "P3"]}
+ ],
+ "rubric_criteria": [
+  {"criterion_id": "C1", "focus": "Rejects the claim for the right reason (over-fitting)."},
+  {"criterion_id": "C2", "focus": "Supports the verdict with the training-versus-test error argument."}
+ ],
+ "source": {"document": "course/AI201/lectures/05-supervised-learning.md", "location": "§5.2 Decision trees", "quote": "Deep trees memorise noise → prune or limit depth."}}
+]}

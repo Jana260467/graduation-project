@@ -1,0 +1,16 @@
+{
+  "model": "mock/arabic-examiner",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Ask one oral examination question in Arabic using only the supplied course context."
+    },
+    {
+      "role": "user",
+      "content": "Synthetic rehearsal only: ask one question about A* search."
+    }
+  ],
+  "temperature": 0.2,
+  "max_tokens": 128,
+  "stream": false
+}

@@ -1,0 +1,82 @@
+===== system =====
+You write oral-exam questions for the university course AI201. An AI examiner will ask them aloud in Arabic, and human experts review every item before any exam uses it.
+Rules:
+1. Use ONLY the source pages given by the user. Every item must be answerable from them, and must quote one passage from them word for word.
+2. Write the question in Arabic (Egyptian Arabic, the way a friendly Egyptian lecturer speaks). English technical terms may stay in English.
+3. One question per item. No multi-part lists, no hints that reveal the answer.
+4. The item must test the requested Bloom level, not a lower one. Think about the level before writing, but do not write your reasoning.
+5. Expected points: 2 to 4 short points an examiner can check, weights between 0 and 1 that sum to exactly 1, the essential ones marked required.
+6. Follow-ups: 1 or 2 short Arabic follow-up questions that probe reasoning or a missing point.
+7. Rubric criteria: name the criteria of rubric AI201-ORAL-RUBRIC-v0 the item mainly tests (C1 Correctness, C2 Reasoning and justification, C3 Use of concepts and terminology, C4 Communication), each with what to look for.
+8. Never set a status, an ID or an author: the system adds them, and only experts can approve an item.
+Output: one JSON object {"items": [...]} with exactly 3 items and nothing else (no prose, no code fences).
+
+===== user =====
+Blueprint cell: AI201-LO03-B4
+Learning outcome LO03: Apply informed search (greedy best-first, A*) and analyse heuristics for admissibility and consistency
+Topic: Unit 3 – Informed (heuristic) search
+Requested Bloom level: 4 (analyze). Analyze: the student breaks a situation into parts, compares methods, or explains WHY a result holds (حلّل / قارن / لماذا). The answer is a chain of reasons, not a fact.
+
+Example of an existing draft item at a nearby level (style only, do not copy its topic):
+(Bloom 4 analyze) {"question": {"ar": "صنّف بيئة الامتحان الشفهي من حيث: قابلية الملاحظة، والحتمية، وهل هي متسلسلة ولا عرضية، وبرّر كل اختيار.", "en": "Classify the oral-exam environment: observability, determinism, episodic vs sequential. Justify each."}, "expected_points": [{"point_id": "P1", "text": "Partially observable: only the spoken answer is seen, not understanding.", "weight": 0.35, "required": true}, {"point_id": "P2", "text": "Stochastic: student's reply cannot be predicted from the question.", "weight": 0.3, "required": true}, {"point_id": "P3", "text": "Sequential: earlier questions/answers affect later ones.", "weight": 0.35, "required": true}], "source": {"location": "§1.4 Properties of task environments", "quote": "An oral exam is partially observable (we only hear the answer, not the understanding), sequential and dynamic."}}
+
+Source pages (document: course/AI201/lectures/03-informed-search.md):
+<<<SOURCE
+# Unit 3 – Informed (heuristic) search
+
+**Outcome:** LO03 · **Reading:** AIMA Ch. 3.5–3.6 · **Week:** 4
+
+## 3.1 Heuristic functions
+A **heuristic** h(n) estimates the cost of the cheapest path from node *n* to a goal, using problem
+knowledge. h(goal) = 0. Example: straight-line distance to Bucharest on the Romania map.
+
+## 3.2 Greedy best-first search
+Expands the node with the smallest **h(n)**. Fast in practice but **not optimal** and not complete in
+infinite or looping spaces (graph-search version is complete in finite spaces).
+
+## 3.3 A* search
+Expands the node with the smallest **f(n) = g(n) + h(n)**: the cost so far plus the estimated cost to go.
+
+- **Admissible** heuristic: never overestimates, h(n) ≤ h*(n) for every n.
+  *A\* tree search is cost-optimal if h is admissible.*
+- **Consistent** (monotone) heuristic: h(n) ≤ c(n, a, n′) + h(n′) for every successor n′ (triangle inequality).
+  Every consistent heuristic is admissible. *A\* graph search is cost-optimal if h is consistent*, and f
+  never decreases along a path.
+- With an inadmissible heuristic A* may return a sub-optimal path, but can be faster (weighted A*).
+
+## 3.4 Designing heuristics (8-puzzle)
+- h₁ = number of misplaced tiles.
+- h₂ = sum of Manhattan distances of the tiles from their goal positions.
+
+Both are admissible because each comes from a **relaxed problem** (a tile can move anywhere / to any
+adjacent square). h₂(n) ≥ h₁(n) for all n, so **h₂ dominates h₁** and A* with h₂ never expands more nodes.
+Example result (AIMA, depth 12 solutions): IDS ≈ 3.6 million nodes; A*(h₁) ≈ 227 nodes; A*(h₂) ≈ 73 nodes.
+
+**Effective branching factor b\***: if A* generates N nodes for a solution at depth d, b\* solves
+N + 1 = 1 + b\* + (b\*)² + … + (b\*)^d. A good heuristic has b\* close to 1.
+
+## 3.5 Worked example
+Graph: S→A (1), S→B (4), A→B (2), A→G (12), B→G (5). h(S)=7, h(A)=6, h(B)=2, h(G)=0.
+1. Expand S (f=7): A f=1+6=7, B f=4+2=6.
+2. Expand B (f=6): G f=4+5=9.
+3. Expand A (f=7): B via A has g=3 < 4 → update B f=3+2=5; G via A f=13.
+4. Expand B (f=5): G f=3+5=8 (better than 9).
+5. Expand G (f=8) → path S→A→B→G, cost 8, optimal.
+Check admissibility: true costs h*(S)=8, h*(A)=7, h*(B)=5 → all h ≤ h*, admissible.
+Check consistency: h(A)=6 > c(A,B)+h(B)=2+2=4 → **not consistent**. That is why B had to be re-opened in
+step 3: graph search that never re-opens expanded nodes would have returned S→B→G with cost 9.
+
+## Key points
+- A* = UCS + heuristic. With h = 0 it *is* UCS.
+- Admissible → optimal (tree search); consistent → optimal (graph search).
+- Prefer the dominating admissible heuristic; relaxed problems are a reliable way to invent one.
+- A*'s weakness is memory: it keeps all generated nodes.
+SOURCE>>>
+
+Write 3 new items for this cell. Each item is a JSON object with exactly these keys:
+- "question": {"ar": "...", "en": "English gloss for reviewers"}
+- "expected_points": [{"point_id": "P1", "text": "...", "weight": 0.5, "required": true}, ...]
+- "follow_ups": [{"follow_up_id": "F1", "ar": "...", "en": "...", "purpose": one of probe_reasoning | probe_missing_point | clarify | extend, "targets_points": ["P2"]}]
+- "rubric_criteria": [{"criterion_id": "C1", "focus": "..."}, ...]
+- "source": {"document": "course/AI201/lectures/03-informed-search.md", "location": the section heading exactly as written after ## (for example "§1.4 Properties of task environments"), "quote": a passage copied word for word from that section}
+

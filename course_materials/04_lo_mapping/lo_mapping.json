@@ -1,0 +1,684 @@
+{
+  "course_id": "AI201",
+  "learning_objectives": [
+    {
+      "outcome_id": "LO01",
+      "text": "Describe intelligent agents with PEAS and classify task environments",
+      "highest_bloom_level": 2,
+      "course_material": {
+        "unit": 1,
+        "unit_title": "Unit 1 – Intelligent agents",
+        "lecture_file": "course/AI201/lectures/01-intelligent-agents.md",
+        "sections": [
+          "§1.1 What is AI?",
+          "§1.2 Agents",
+          "§1.3 PEAS",
+          "§1.4 Properties of task environments",
+          "§1.5 Agent types",
+          "Key points"
+        ],
+        "aima_reading": "AIMA Ch. 1–2",
+        "weeks": [
+          1
+        ]
+      },
+      "question_bank_items": [
+        {
+          "item_id": "AI201-LO01-B2-0001",
+          "bloom_level": 2,
+          "question_en": "What is the difference between a rational agent and an omniscient one? Give an example.",
+          "source_location": "§1.2 Agents",
+          "quote_verbatim": true,
+          "above_outcome_level": false
+        },
+        {
+          "item_id": "AI201-LO01-B3-0002",
+          "bloom_level": 3,
+          "question_en": "Write the PEAS description of a smart assistant answering students' questions on the faculty website.",
+          "source_location": "§1.3 PEAS",
+          "quote_verbatim": true,
+          "above_outcome_level": true
+        },
+        {
+          "item_id": "AI201-LO01-B4-0003",
+          "bloom_level": 4,
+          "question_en": "Classify the oral-exam environment: observability, determinism, episodic vs sequential. Justify each.",
+          "source_location": "§1.4 Properties of task environments",
+          "quote_verbatim": true,
+          "above_outcome_level": true
+        }
+      ],
+      "benchmark_prompts": [
+        {
+          "prompt_id": "BM01",
+          "variety": "msa",
+          "turn_type": "ask",
+          "item_id": "AI201-LO01-B2-0001",
+          "source_location": "§1.2 Agents"
+        },
+        {
+          "prompt_id": "BM02",
+          "variety": "ar-EG",
+          "turn_type": "follow_up",
+          "item_id": "AI201-LO01-B3-0002",
+          "source_location": "§1.3 PEAS"
+        },
+        {
+          "prompt_id": "BM03",
+          "variety": "msa",
+          "turn_type": "follow_up",
+          "item_id": "AI201-LO01-B4-0003",
+          "source_location": "§1.4 Properties of task environments"
+        },
+        {
+          "prompt_id": "BM04",
+          "variety": "ar-EG",
+          "turn_type": "encourage",
+          "item_id": "AI201-LO01-B2-0001",
+          "source_location": "§1.2 Agents"
+        }
+      ],
+      "blueprint_cells": [
+        "AI201-LO01-B1",
+        "AI201-LO01-B2"
+      ],
+      "generated_items": []
+    },
+    {
+      "outcome_id": "LO02",
+      "text": "Formulate problems as state-space search and apply uninformed search (BFS, DFS, UCS, IDS)",
+      "highest_bloom_level": 3,
+      "course_material": {
+        "unit": 2,
+        "unit_title": "Unit 2 – Problem solving by searching (uninformed search)",
+        "lecture_file": "course/AI201/lectures/02-uninformed-search.md",
+        "sections": [
+          "§2.1 Problem formulation",
+          "§2.2 Search trees and the frontier",
+          "§2.3 Algorithms",
+          "§2.4 Worked example",
+          "Key points"
+        ],
+        "aima_reading": "AIMA Ch. 3.1–3.4",
+        "weeks": [
+          2,
+          3
+        ]
+      },
+      "question_bank_items": [
+        {
+          "item_id": "AI201-LO02-B2-0004",
+          "bloom_level": 2,
+          "question_en": "Why is depth-first search not complete?",
+          "source_location": "§2.3 Algorithms",
+          "quote_verbatim": true,
+          "above_outcome_level": false
+        },
+        {
+          "item_id": "AI201-LO02-B3-0005",
+          "bloom_level": 3,
+          "question_en": "Formulate the 8-puzzle as a search problem: state, actions, transition model, goal test, cost.",
+          "source_location": "§2.1 Problem formulation",
+          "quote_verbatim": true,
+          "above_outcome_level": false
+        },
+        {
+          "item_id": "AI201-LO02-B4-0006",
+          "bloom_level": 4,
+          "question_en": "Huge search space, unknown solution depth: BFS or iterative deepening? Why?",
+          "source_location": "§2.3 Algorithms",
+          "quote_verbatim": true,
+          "above_outcome_level": true
+        }
+      ],
+      "benchmark_prompts": [
+        {
+          "prompt_id": "BM05",
+          "variety": "msa",
+          "turn_type": "ask",
+          "item_id": "AI201-LO02-B2-0004",
+          "source_location": "Key points"
+        },
+        {
+          "prompt_id": "BM06",
+          "variety": "ar-EG",
+          "turn_type": "follow_up",
+          "item_id": "AI201-LO02-B3-0005",
+          "source_location": "§2.1 Problem formulation"
+        },
+        {
+          "prompt_id": "BM07",
+          "variety": "msa",
+          "turn_type": "follow_up",
+          "item_id": "AI201-LO02-B4-0006",
+          "source_location": "§2.3 Algorithms"
+        },
+        {
+          "prompt_id": "BM08",
+          "variety": "ar-EG",
+          "turn_type": "repeat",
+          "item_id": "AI201-LO02-B4-0006",
+          "source_location": "Key points"
+        },
+        {
+          "prompt_id": "BM09",
+          "variety": "msa",
+          "turn_type": "follow_up",
+          "item_id": null,
+          "source_location": "§2.4 Worked example"
+        }
+      ],
+      "blueprint_cells": [
+        "AI201-LO02-B1",
+        "AI201-LO02-B2",
+        "AI201-LO02-B3"
+      ],
+      "generated_items": [
+        {
+          "item_id": "AI201-LO02-B3-0005",
+          "kind": "schema v0 example",
+          "file": "models/qgen/examples/AI201-LO02-B3-0005.item.json",
+          "status": "draft",
+          "source_location": "§2.1 Problem formulation"
+        }
+      ]
+    },
+    {
+      "outcome_id": "LO03",
+      "text": "Apply informed search (greedy best-first, A*) and analyse heuristics for admissibility and consistency",
+      "highest_bloom_level": 4,
+      "course_material": {
+        "unit": 3,
+        "unit_title": "Unit 3 – Informed (heuristic) search",
+        "lecture_file": "course/AI201/lectures/03-informed-search.md",
+        "sections": [
+          "§3.1 Heuristic functions",
+          "§3.2 Greedy best-first search",
+          "§3.3 A* search",
+          "§3.4 Designing heuristics (8-puzzle)",
+          "§3.5 Worked example",
+          "Key points"
+        ],
+        "aima_reading": "AIMA Ch. 3.5–3.6",
+        "weeks": [
+          4
+        ]
+      },
+      "question_bank_items": [
+        {
+          "item_id": "AI201-LO03-B1-0007",
+          "bloom_level": 1,
+          "question_en": "What does it mean for a heuristic to be admissible?",
+          "source_location": "§3.3 A* search",
+          "quote_verbatim": true,
+          "above_outcome_level": false
+        },
+        {
+          "item_id": "AI201-LO03-B3-0008",
+          "bloom_level": 3,
+          "question_en": "Compute f(n) for a node with g=5 and h=3. What does A* do with this value?",
+          "source_location": "§3.3 A* search",
+          "quote_verbatim": true,
+          "above_outcome_level": false
+        },
+        {
+          "item_id": "AI201-LO03-B4-0009",
+          "bloom_level": 4,
+          "question_en": "In the 8-puzzle, why is the sum of Manhattan distances better than the number of misplaced tiles?",
+          "source_location": "§3.4 Designing heuristics (8-puzzle)",
+          "quote_verbatim": true,
+          "above_outcome_level": false
+        }
+      ],
+      "benchmark_prompts": [
+        {
+          "prompt_id": "BM10",
+          "variety": "ar-EG",
+          "turn_type": "ask",
+          "item_id": "AI201-LO03-B1-0007",
+          "source_location": "§3.3 A* search"
+        },
+        {
+          "prompt_id": "BM11",
+          "variety": "msa",
+          "turn_type": "follow_up",
+          "item_id": "AI201-LO03-B3-0008",
+          "source_location": "§3.3 A* search"
+        },
+        {
+          "prompt_id": "BM12",
+          "variety": "ar-EG",
+          "turn_type": "follow_up",
+          "item_id": "AI201-LO03-B4-0009",
+          "source_location": "§3.4 Designing heuristics (8-puzzle)"
+        },
+        {
+          "prompt_id": "BM13",
+          "variety": "msa",
+          "turn_type": "close",
+          "item_id": "AI201-LO03-B4-0009",
+          "source_location": "§3.4 Designing heuristics (8-puzzle)"
+        },
+        {
+          "prompt_id": "BM14",
+          "variety": "ar-EG",
+          "turn_type": "student_question",
+          "item_id": "AI201-LO03-B1-0007",
+          "source_location": "Key points"
+        }
+      ],
+      "blueprint_cells": [
+        "AI201-LO03-B1",
+        "AI201-LO03-B2",
+        "AI201-LO03-B3",
+        "AI201-LO03-B4"
+      ],
+      "generated_items": [
+        {
+          "item_id": "AI201-LO03-B4-0022",
+          "kind": "generation trial",
+          "file": "models/qgen/trial/AI201-LO03-B4/AI201-LO03-B4-0022.json",
+          "status": "draft",
+          "source_location": "§3.5 Worked example"
+        },
+        {
+          "item_id": "AI201-LO03-B4-0023",
+          "kind": "generation trial",
+          "file": "models/qgen/trial/AI201-LO03-B4/AI201-LO03-B4-0023.json",
+          "status": "draft",
+          "source_location": "§3.2 Greedy best-first search"
+        },
+        {
+          "item_id": "AI201-LO03-B4-0024",
+          "kind": "generation trial",
+          "file": "models/qgen/trial/AI201-LO03-B4/AI201-LO03-B4-0024.json",
+          "status": "draft",
+          "source_location": "§3.3 A* search"
+        }
+      ]
+    },
+    {
+      "outcome_id": "LO04",
+      "text": "Apply probability, Bayes' rule and naive Bayes to reason under uncertainty",
+      "highest_bloom_level": 3,
+      "course_material": {
+        "unit": 4,
+        "unit_title": "Unit 4 – Reasoning under uncertainty: probability, Bayes' rule, naive Bayes",
+        "lecture_file": "course/AI201/lectures/04-uncertainty-bayes.md",
+        "sections": [
+          "§4.1 Why probability?",
+          "§4.2 Basics",
+          "§4.3 Bayes' rule",
+          "§4.4 Naive Bayes",
+          "Key points"
+        ],
+        "aima_reading": "AIMA Ch. 12 (and 20.2 for naive Bayes learning)",
+        "weeks": [
+          5,
+          6
+        ]
+      },
+      "question_bank_items": [
+        {
+          "item_id": "AI201-LO04-B2-0010",
+          "bloom_level": 2,
+          "question_en": "Explain the difference between prior and posterior in Bayes' rule.",
+          "source_location": "§4.3 Bayes' rule",
+          "quote_verbatim": true,
+          "above_outcome_level": false
+        },
+        {
+          "item_id": "AI201-LO04-B3-0011",
+          "bloom_level": 3,
+          "question_en": "Disease 1%, sensitivity 90%, false positive 5%. Positive test: probability of disease?",
+          "source_location": "§4.3 Bayes' rule",
+          "quote_verbatim": true,
+          "above_outcome_level": false
+        },
+        {
+          "item_id": "AI201-LO04-B4-0012",
+          "bloom_level": 4,
+          "question_en": "Naive Bayes' independence assumption is usually false yet it works for spam. Why? What does smoothing do?",
+          "source_location": "§4.4 Naive Bayes",
+          "quote_verbatim": true,
+          "above_outcome_level": true
+        }
+      ],
+      "benchmark_prompts": [
+        {
+          "prompt_id": "BM15",
+          "variety": "msa",
+          "turn_type": "ask",
+          "item_id": "AI201-LO04-B2-0010",
+          "source_location": "§4.3 Bayes' rule"
+        },
+        {
+          "prompt_id": "BM16",
+          "variety": "ar-EG",
+          "turn_type": "follow_up",
+          "item_id": "AI201-LO04-B3-0011",
+          "source_location": "§4.3 Bayes' rule"
+        },
+        {
+          "prompt_id": "BM17",
+          "variety": "msa",
+          "turn_type": "follow_up",
+          "item_id": "AI201-LO04-B4-0012",
+          "source_location": "§4.4 Naive Bayes"
+        },
+        {
+          "prompt_id": "BM18",
+          "variety": "ar-EG",
+          "turn_type": "encourage",
+          "item_id": "AI201-LO04-B3-0011",
+          "source_location": "§4.3 Bayes' rule"
+        }
+      ],
+      "blueprint_cells": [
+        "AI201-LO04-B1",
+        "AI201-LO04-B2",
+        "AI201-LO04-B3"
+      ],
+      "generated_items": []
+    },
+    {
+      "outcome_id": "LO05",
+      "text": "Train, evaluate and compare supervised learning models; diagnose over- and under-fitting",
+      "highest_bloom_level": 5,
+      "course_material": {
+        "unit": 5,
+        "unit_title": "Unit 5 – Supervised learning and model evaluation",
+        "lecture_file": "course/AI201/lectures/05-supervised-learning.md",
+        "sections": [
+          "§5.1 Supervised learning",
+          "§5.2 Decision trees",
+          "§5.3 k-nearest neighbours",
+          "§5.4 Over-fitting and under-fitting",
+          "§5.5 Evaluating a model honestly",
+          "§5.6 Metrics for classification",
+          "Key points"
+        ],
+        "aima_reading": "AIMA Ch. 19.1–19.4, 19.7",
+        "weeks": [
+          8,
+          9
+        ]
+      },
+      "question_bank_items": [
+        {
+          "item_id": "AI201-LO05-B2-0013",
+          "bloom_level": 2,
+          "question_en": "Difference between over- and under-fitting, and how to spot each from training/test error?",
+          "source_location": "§5.4 Over-fitting and under-fitting",
+          "quote_verbatim": true,
+          "above_outcome_level": false
+        },
+        {
+          "item_id": "AI201-LO05-B3-0014",
+          "bloom_level": 3,
+          "question_en": "1,000 transactions, 10 fraud; a model always says 'not fraud'. Accuracy? Why misleading?",
+          "source_location": "§5.6 Metrics for classification",
+          "quote_verbatim": true,
+          "above_outcome_level": false
+        },
+        {
+          "item_id": "AI201-LO05-B5-0015",
+          "bloom_level": 5,
+          "question_en": "A colleague scaled the whole dataset before splitting and got great results. Evaluate this and propose a fix.",
+          "source_location": "§5.5 Evaluating a model honestly",
+          "quote_verbatim": true,
+          "above_outcome_level": false
+        }
+      ],
+      "benchmark_prompts": [
+        {
+          "prompt_id": "BM19",
+          "variety": "ar-EG",
+          "turn_type": "ask",
+          "item_id": "AI201-LO05-B2-0013",
+          "source_location": "§5.4 Over-fitting and under-fitting"
+        },
+        {
+          "prompt_id": "BM20",
+          "variety": "msa",
+          "turn_type": "follow_up",
+          "item_id": "AI201-LO05-B3-0014",
+          "source_location": "§5.6 Metrics for classification"
+        },
+        {
+          "prompt_id": "BM21",
+          "variety": "ar-EG",
+          "turn_type": "follow_up",
+          "item_id": "AI201-LO05-B5-0015",
+          "source_location": "§5.5 Evaluating a model honestly"
+        },
+        {
+          "prompt_id": "BM22",
+          "variety": "msa",
+          "turn_type": "ask",
+          "item_id": "AI201-LO05-B5-0015",
+          "source_location": "§5.5 Evaluating a model honestly"
+        }
+      ],
+      "blueprint_cells": [
+        "AI201-LO05-B1",
+        "AI201-LO05-B2",
+        "AI201-LO05-B3",
+        "AI201-LO05-B4",
+        "AI201-LO05-B5"
+      ],
+      "generated_items": [
+        {
+          "item_id": "AI201-LO05-B5-0025",
+          "kind": "generation trial",
+          "file": "models/qgen/trial/AI201-LO05-B5/AI201-LO05-B5-0025.json",
+          "status": "draft",
+          "source_location": "§5.5 Evaluating a model honestly"
+        },
+        {
+          "item_id": "AI201-LO05-B5-0026",
+          "kind": "generation trial",
+          "file": "models/qgen/trial/AI201-LO05-B5/AI201-LO05-B5-0026.json",
+          "status": "draft",
+          "source_location": "§5.3 k-nearest neighbours"
+        },
+        {
+          "item_id": "AI201-LO05-B5-0027",
+          "kind": "generation trial",
+          "file": "models/qgen/trial/AI201-LO05-B5/AI201-LO05-B5-0027.json",
+          "status": "draft",
+          "source_location": "§5.2 Decision trees"
+        }
+      ]
+    },
+    {
+      "outcome_id": "LO06",
+      "text": "Explain how neural networks learn (perceptron, activation, loss, gradient descent, back-propagation)",
+      "highest_bloom_level": 4,
+      "course_material": {
+        "unit": 6,
+        "unit_title": "Unit 6 – Neural networks and how they learn",
+        "lecture_file": "course/AI201/lectures/06-neural-networks.md",
+        "sections": [
+          "§6.1 The perceptron",
+          "§6.2 Multi-layer networks",
+          "§6.3 Loss and gradient descent",
+          "§6.4 Back-propagation",
+          "§6.5 Training in practice",
+          "Worked example",
+          "Key points"
+        ],
+        "aima_reading": "AIMA Ch. 21.1–21.4",
+        "weeks": [
+          10,
+          11
+        ]
+      },
+      "question_bank_items": [
+        {
+          "item_id": "AI201-LO06-B2-0016",
+          "bloom_level": 2,
+          "question_en": "Why can't a single perceptron learn XOR?",
+          "source_location": "§6.1 The perceptron",
+          "quote_verbatim": true,
+          "above_outcome_level": false
+        },
+        {
+          "item_id": "AI201-LO06-B3-0017",
+          "bloom_level": 3,
+          "question_en": "w=0.5, dL/dw=0.2, learning rate 0.1. New weight? What if the learning rate is too large?",
+          "source_location": "§6.3 Loss and gradient descent",
+          "quote_verbatim": true,
+          "above_outcome_level": false
+        },
+        {
+          "item_id": "AI201-LO06-B4-0018",
+          "bloom_level": 4,
+          "question_en": "Training loss falls but validation loss rises after epoch 10. Analyse and propose two remedies.",
+          "source_location": "§6.5 Training in practice",
+          "quote_verbatim": true,
+          "above_outcome_level": false
+        }
+      ],
+      "benchmark_prompts": [
+        {
+          "prompt_id": "BM23",
+          "variety": "msa",
+          "turn_type": "ask",
+          "item_id": "AI201-LO06-B2-0016",
+          "source_location": "§6.1 The perceptron"
+        },
+        {
+          "prompt_id": "BM24",
+          "variety": "ar-EG",
+          "turn_type": "follow_up",
+          "item_id": "AI201-LO06-B3-0017",
+          "source_location": "§6.3 Loss and gradient descent"
+        },
+        {
+          "prompt_id": "BM25",
+          "variety": "msa",
+          "turn_type": "follow_up",
+          "item_id": "AI201-LO06-B4-0018",
+          "source_location": "§6.5 Training in practice"
+        },
+        {
+          "prompt_id": "BM26",
+          "variety": "ar-EG",
+          "turn_type": "student_question",
+          "item_id": "AI201-LO06-B2-0016",
+          "source_location": "§6.1 The perceptron"
+        }
+      ],
+      "blueprint_cells": [
+        "AI201-LO06-B1",
+        "AI201-LO06-B2",
+        "AI201-LO06-B3",
+        "AI201-LO06-B4"
+      ],
+      "generated_items": [
+        {
+          "item_id": "AI201-LO06-B4-0018",
+          "kind": "schema v0 example",
+          "file": "models/qgen/examples/AI201-LO06-B4-0018.item.json",
+          "status": "draft",
+          "source_location": "§6.5 Training in practice"
+        }
+      ]
+    },
+    {
+      "outcome_id": "LO07",
+      "text": "Evaluate ethical risks of an AI system (bias, fairness, privacy, accountability) and propose mitigations",
+      "highest_bloom_level": 6,
+      "course_material": {
+        "unit": 7,
+        "unit_title": "Unit 7 – Ethics and responsible AI",
+        "lecture_file": "course/AI201/lectures/07-ai-ethics.md",
+        "sections": [
+          "§7.1 Why ethics is part of engineering",
+          "§7.2 Bias and fairness",
+          "§7.3 Privacy",
+          "§7.4 Transparency, accountability and human oversight",
+          "§7.5 Mitigations along the life-cycle",
+          "Case for discussion – an AI oral examiner",
+          "Key points"
+        ],
+        "aima_reading": "AIMA Ch. 27",
+        "weeks": [
+          12
+        ]
+      },
+      "question_bank_items": [
+        {
+          "item_id": "AI201-LO07-B2-0019",
+          "bloom_level": 2,
+          "question_en": "Name two sources of bias in AI systems with an example of each.",
+          "source_location": "§7.2 Bias and fairness",
+          "quote_verbatim": true,
+          "above_outcome_level": false
+        },
+        {
+          "item_id": "AI201-LO07-B5-0020",
+          "bloom_level": 5,
+          "question_en": "A loan system has equal approval rates across groups but different true-positive rates. Is it fair? Evaluate.",
+          "source_location": "§7.2 Bias and fairness",
+          "quote_verbatim": true,
+          "above_outcome_level": false
+        },
+        {
+          "item_id": "AI201-LO07-B6-0021",
+          "bloom_level": 6,
+          "question_en": "Design a plan to reduce the risks of an AI oral examiner: bias, privacy, accountability.",
+          "source_location": "Case for discussion – an AI oral examiner",
+          "quote_verbatim": true,
+          "above_outcome_level": false
+        }
+      ],
+      "benchmark_prompts": [
+        {
+          "prompt_id": "BM27",
+          "variety": "msa",
+          "turn_type": "ask",
+          "item_id": "AI201-LO07-B2-0019",
+          "source_location": "§7.2 Bias and fairness"
+        },
+        {
+          "prompt_id": "BM28",
+          "variety": "ar-EG",
+          "turn_type": "follow_up",
+          "item_id": "AI201-LO07-B5-0020",
+          "source_location": "§7.2 Bias and fairness"
+        },
+        {
+          "prompt_id": "BM29",
+          "variety": "msa",
+          "turn_type": "follow_up",
+          "item_id": "AI201-LO07-B6-0021",
+          "source_location": "Case for discussion – an AI oral examiner"
+        },
+        {
+          "prompt_id": "BM30",
+          "variety": "ar-EG",
+          "turn_type": "close",
+          "item_id": "AI201-LO07-B6-0021",
+          "source_location": "§7.4 Transparency, accountability and human oversight"
+        }
+      ],
+      "blueprint_cells": [
+        "AI201-LO07-B1",
+        "AI201-LO07-B2",
+        "AI201-LO07-B3",
+        "AI201-LO07-B4",
+        "AI201-LO07-B5",
+        "AI201-LO07-B6"
+      ],
+      "generated_items": []
+    }
+  ],
+  "issues": [
+    "AI201-LO01-B3-0002 is at Bloom 3, above LO01's highest level 2 in syllabus.md — experts to decide which is right.",
+    "AI201-LO01-B4-0003 is at Bloom 4, above LO01's highest level 2 in syllabus.md — experts to decide which is right.",
+    "AI201-LO02-B4-0006 is at Bloom 4, above LO02's highest level 3 in syllabus.md — experts to decide which is right.",
+    "AI201-LO04-B4-0012 is at Bloom 4, above LO04's highest level 3 in syllabus.md — experts to decide which is right."
+  ]
+}

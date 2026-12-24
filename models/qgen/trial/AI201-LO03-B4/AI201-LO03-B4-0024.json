@@ -1,0 +1,73 @@
+{
+  "schema": "qgen_item",
+  "schema_version": "0.1.0",
+  "item_id": "AI201-LO03-B4-0024",
+  "course_id": "AI201",
+  "blueprint_cell": {
+    "cell_id": "AI201-LO03-B4",
+    "outcome_id": "LO03",
+    "outcome_text": "Apply informed search (greedy best-first, A*) and analyse heuristics for admissibility and consistency",
+    "bloom_level": 4,
+    "bloom_name": "analyze",
+    "topic": "Unit 3 – Informed (heuristic) search"
+  },
+  "question": {
+    "ar": "زميلك ضرب الدالة الاستدلالية في 2 علشان A* يخلّص أسرع. حلّل إيه اللي ممكن يكسبه وإيه اللي ممكن يخسره بالتغيير ده.",
+    "en": "A colleague multiplied the heuristic by 2 so that A* finishes faster. Analyse what this may gain and what it may lose."
+  },
+  "expected_points": [
+    {
+      "point_id": "P1",
+      "text": "2·h can overestimate the true cost, so the heuristic is no longer admissible.",
+      "weight": 0.35,
+      "required": true
+    },
+    {
+      "point_id": "P2",
+      "text": "A* may then return a sub-optimal path.",
+      "weight": 0.35,
+      "required": true
+    },
+    {
+      "point_id": "P3",
+      "text": "It can be faster / expand fewer nodes (weighted A*): a speed-versus-optimality trade-off.",
+      "weight": 0.3,
+      "required": false
+    }
+  ],
+  "follow_ups": [
+    {
+      "follow_up_id": "F1",
+      "ar": "إمتى ممكن نقبل الحل اللي مش أمثل ده في تطبيق حقيقي؟",
+      "en": "When could a non-optimal solution be acceptable in a real application?",
+      "purpose": "probe_reasoning",
+      "targets_points": [
+        "P3"
+      ]
+    }
+  ],
+  "rubric_criteria": [
+    {
+      "criterion_id": "C1",
+      "focus": "Identifies the loss of admissibility and its consequence for optimality."
+    },
+    {
+      "criterion_id": "C2",
+      "focus": "Weighs both sides of the trade-off instead of only naming one."
+    }
+  ],
+  "source": {
+    "document": "course/AI201/lectures/03-informed-search.md",
+    "location": "§3.3 A* search",
+    "quote": "With an inadmissible heuristic A* may return a sub-optimal path, but can be faster (weighted A*).",
+    "page": null
+  },
+  "status": "draft",
+  "author": {
+    "kind": "model",
+    "id": "claude-opus-5-5 (development-session trial, not an on-site model)",
+    "prompt_version": "qgen-prompt-0.1"
+  },
+  "item_version": "0.1.0",
+  "created_at": "2026-12-18T12:36:45Z"
+}

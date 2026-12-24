@@ -1,0 +1,79 @@
+===== system =====
+You write oral-exam questions for the university course AI201. An AI examiner will ask them aloud in Arabic, and human experts review every item before any exam uses it.
+Rules:
+1. Use ONLY the source pages given by the user. Every item must be answerable from them, and must quote one passage from them word for word.
+2. Write the question in Arabic (Modern Standard Arabic). English technical terms may stay in English.
+3. One question per item. No multi-part lists, no hints that reveal the answer.
+4. The item must test the requested Bloom level, not a lower one. Think about the level before writing, but do not write your reasoning.
+5. Expected points: 2 to 4 short points an examiner can check, weights between 0 and 1 that sum to exactly 1, the essential ones marked required.
+6. Follow-ups: 1 or 2 short Arabic follow-up questions that probe reasoning or a missing point.
+7. Rubric criteria: name the criteria of rubric AI201-ORAL-RUBRIC-v0 the item mainly tests (C1 Correctness, C2 Reasoning and justification, C3 Use of concepts and terminology, C4 Communication), each with what to look for.
+8. Never set a status, an ID or an author: the system adds them, and only experts can approve an item.
+Output: one JSON object {"items": [...]} with exactly 3 items and nothing else (no prose, no code fences).
+
+===== user =====
+Blueprint cell: AI201-LO05-B5
+Learning outcome LO05: Train, evaluate and compare supervised learning models; diagnose over- and under-fitting
+Topic: Unit 5 – Supervised learning and model evaluation
+Requested Bloom level: 5 (evaluate). Evaluate: the student judges a given decision, claim or design against criteria and justifies the verdict (قيّم / هل توافق / ما رأيك ولماذا). Put a concrete claim or decision in the question.
+
+Example of an existing draft item at a nearby level (style only, do not copy its topic):
+(Bloom 5 evaluate) {"question": {"ar": "نظام بيقبل طلبات قروض بنفس النسبة لكل المجموعات، لكن معدل الإيجابيات الصحيحة مختلف بينهم. هل النظام عادل؟ قيّم.", "en": "A loan system has equal approval rates across groups but different true-positive rates. Is it fair? Evaluate."}, "expected_points": [{"point_id": "P1", "text": "Satisfies demographic parity but not equal opportunity.", "weight": 0.4, "required": true}, {"point_id": "P2", "text": "Fairness criteria can conflict; depends on chosen definition.", "weight": 0.3, "required": true}, {"point_id": "P3", "text": "Justifies a choice with consequences for affected people.", "weight": 0.3, "required": false}], "source": {"location": "§7.2 Bias and fairness", "quote": "Demographic parity: equal positive-decision rates across groups. - Equal opportunity: equal true-positive rates (recall) across groups."}}
+
+Source pages (document: course/AI201/lectures/05-supervised-learning.md):
+<<<SOURCE
+# Unit 5 – Supervised learning and model evaluation
+
+**Outcome:** LO05 · **Reading:** AIMA Ch. 19.1–19.4, 19.7 · **Weeks:** 8–9
+
+## 5.1 Supervised learning
+Given training examples (x, y) produced by an unknown function f, find a **hypothesis** h that
+approximates f and **generalises** to new x. *Classification*: y is a category; *regression*: y is a number.
+
+## 5.2 Decision trees
+Each internal node tests a feature, each leaf gives a class. Learn greedily: choose the feature with the highest
+**information gain** = entropy before split − weighted entropy after split, where
+Entropy(S) = −Σ pᵢ log₂ pᵢ. A pure node has entropy 0; a 50/50 binary node has entropy 1.
+Deep trees memorise noise → **prune** or limit depth.
+
+## 5.3 k-nearest neighbours
+Classify x by the majority label of its k closest training examples. No training phase; prediction is costly.
+Small k → noisy, over-fits; large k → smooth, may under-fit. Features must be **scaled**, otherwise
+the feature with the largest range dominates the distance.
+
+## 5.4 Over-fitting and under-fitting
+- **Under-fitting (high bias):** model too simple; training and test error both high.
+- **Over-fitting (high variance):** model fits noise; training error low, test error high.
+- Remedies for over-fitting: more data, simpler model, regularisation, pruning, early stopping.
+
+## 5.5 Evaluating a model honestly
+- Split into **training / validation / test**. The test set is used **once**, at the end.
+- **k-fold cross-validation:** split into k folds, train on k−1, validate on the remaining one, rotate, average.
+  Gives a more reliable estimate when data is small.
+- **Data leakage:** any information from the test set reaching training (e.g. scaling on the full dataset
+  before splitting) gives over-optimistic scores.
+
+## 5.6 Metrics for classification
+Confusion matrix: TP, FP, FN, TN.
+- Accuracy = (TP + TN) / all — misleading on **imbalanced** data.
+- Precision = TP / (TP + FP) — "of the predicted positives, how many are right?"
+- Recall = TP / (TP + FN) — "of the real positives, how many did we find?"
+- F1 = 2PR / (P + R).
+
+**Worked example.** 1,000 transactions, 10 are fraud. A model that always says "not fraud" has 99% accuracy
+and 0% recall. Model B: TP=8, FP=40, FN=2 → precision 8/48 ≈ 0.17, recall 0.8. For fraud, recall usually matters more,
+but the cost of false alarms decides the threshold.
+
+## Key points
+- The goal is generalisation, not training accuracy.
+- Choose the metric from the cost of each error type; accuracy alone is rarely enough.
+- Keep the test set untouched; use cross-validation for model selection.
+SOURCE>>>
+
+Write 3 new items for this cell. Each item is a JSON object with exactly these keys:
+- "question": {"ar": "...", "en": "English gloss for reviewers"}
+- "expected_points": [{"point_id": "P1", "text": "...", "weight": 0.5, "required": true}, ...]
+- "follow_ups": [{"follow_up_id": "F1", "ar": "...", "en": "...", "purpose": one of probe_reasoning | probe_missing_point | clarify | extend, "targets_points": ["P2"]}]
+- "rubric_criteria": [{"criterion_id": "C1", "focus": "..."}, ...]
+- "source": {"document": "course/AI201/lectures/05-supervised-learning.md", "location": the section heading exactly as written after ## (for example "§7.2 Bias and fairness"), "quote": a passage copied word for word from that section}
+

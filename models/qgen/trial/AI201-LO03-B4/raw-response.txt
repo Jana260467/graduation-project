@@ -1,0 +1,44 @@
+{"items": [
+{"question": {"ar": "في المثال المحلول، h(A)=6 وتكلفة A→B هي 2 وh(B)=2. حلّل ليه الدالة دي مقبولة لكن مش متسقة، وده بيأثر إزاي على A* لو بيستخدم graph search ومش بيفتح العقد اللي اتوسّعت تاني؟", "en": "In the worked example h(A)=6, the cost of A→B is 2 and h(B)=2. Analyse why this heuristic is admissible but not consistent, and how that affects A* graph search that never re-opens expanded nodes."},
+ "expected_points": [
+  {"point_id": "P1", "text": "Admissible: every h value is ≤ the true cost to the goal (h*(S)=8, h*(A)=7, h*(B)=5).", "weight": 0.3, "required": true},
+  {"point_id": "P2", "text": "Not consistent: h(A)=6 > c(A,B)+h(B)=2+2=4, the triangle inequality fails.", "weight": 0.35, "required": true},
+  {"point_id": "P3", "text": "Without re-opening, graph search keeps B's first path and returns S→B→G with cost 9, not the optimal 8.", "weight": 0.35, "required": true}
+ ],
+ "follow_ups": [
+  {"follow_up_id": "F1", "ar": "طب إيه الشرط اللي لو اتحقق كنا نقدر نستغنى عن إعادة فتح العقد؟", "en": "Which condition would let us skip re-opening nodes?", "purpose": "probe_reasoning", "targets_points": ["P2"]}
+ ],
+ "rubric_criteria": [
+  {"criterion_id": "C2", "focus": "Explains the causal chain: inconsistency → B reached first by a costlier path → sub-optimal result without re-opening."},
+  {"criterion_id": "C3", "focus": "Uses admissible, consistent and re-opening correctly and does not confuse the two properties."}
+ ],
+ "source": {"document": "course/AI201/lectures/03-informed-search.md", "location": "§3.5 Worked example", "quote": "Check consistency: h(A)=6 > c(A,B)+h(B)=2+2=4 → not consistent. That is why B had to be re-opened in step 3: graph search that never re-opens expanded nodes would have returned S→B→G with cost 9."}},
+{"question": {"ar": "ليه greedy best-first ممكن يرجّع مسار مش هو الأرخص، في حين إن A* بدالة مقبولة بيرجّع الأرخص؟ حلّل الفرق من ناحية القيمة اللي كل واحد بيختار على أساسها العقدة اللي هيوسّعها.", "en": "Why can greedy best-first return a path that is not the cheapest while A* with an admissible heuristic returns the cheapest? Analyse the difference in the value each uses to pick the next node."},
+ "expected_points": [
+  {"point_id": "P1", "text": "Greedy expands the smallest h(n) only and ignores the cost already paid, so it can be lured onto an expensive path.", "weight": 0.4, "required": true},
+  {"point_id": "P2", "text": "A* expands the smallest f(n) = g(n) + h(n): cost so far plus estimated cost to go.", "weight": 0.3, "required": true},
+  {"point_id": "P3", "text": "Because an admissible h never overestimates, A* (tree search) is cost-optimal.", "weight": 0.3, "required": true}
+ ],
+ "follow_ups": [
+  {"follow_up_id": "F1", "ar": "ولو خلّينا h(n)=0 لكل العقد، A* هيبقى شبه أنهي خوارزمية؟", "en": "If h(n)=0 for every node, which algorithm does A* become?", "purpose": "extend", "targets_points": ["P2"]}
+ ],
+ "rubric_criteria": [
+  {"criterion_id": "C1", "focus": "States correctly what each algorithm minimises and when A* is optimal."},
+  {"criterion_id": "C2", "focus": "Explains why ignoring g(n) can lead to a costlier path, ideally with a small example."}
+ ],
+ "source": {"document": "course/AI201/lectures/03-informed-search.md", "location": "§3.2 Greedy best-first search", "quote": "Expands the node with the smallest h(n). Fast in practice but not optimal"}},
+{"question": {"ar": "زميلك ضرب الدالة الاستدلالية في 2 علشان A* يخلّص أسرع. حلّل إيه اللي ممكن يكسبه وإيه اللي ممكن يخسره بالتغيير ده.", "en": "A colleague multiplied the heuristic by 2 so that A* finishes faster. Analyse what this may gain and what it may lose."},
+ "expected_points": [
+  {"point_id": "P1", "text": "2·h can overestimate the true cost, so the heuristic is no longer admissible.", "weight": 0.35, "required": true},
+  {"point_id": "P2", "text": "A* may then return a sub-optimal path.", "weight": 0.35, "required": true},
+  {"point_id": "P3", "text": "It can be faster / expand fewer nodes (weighted A*): a speed-versus-optimality trade-off.", "weight": 0.3, "required": false}
+ ],
+ "follow_ups": [
+  {"follow_up_id": "F1", "ar": "إمتى ممكن نقبل الحل اللي مش أمثل ده في تطبيق حقيقي؟", "en": "When could a non-optimal solution be acceptable in a real application?", "purpose": "probe_reasoning", "targets_points": ["P3"]}
+ ],
+ "rubric_criteria": [
+  {"criterion_id": "C1", "focus": "Identifies the loss of admissibility and its consequence for optimality."},
+  {"criterion_id": "C2", "focus": "Weighs both sides of the trade-off instead of only naming one."}
+ ],
+ "source": {"document": "course/AI201/lectures/03-informed-search.md", "location": "§3.3 A* search", "quote": "With an inadmissible heuristic A* may return a sub-optimal path, but can be faster (weighted A*)."}}
+]}
