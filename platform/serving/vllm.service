@@ -1,0 +1,26 @@
+[Unit]
+Description=AI Examiner interviewer model on Spark 1
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=exec
+User=ai-examiner-vllm
+Group=ai-examiner-vllm
+StateDirectory=ai-examiner-vllm
+EnvironmentFile=/etc/ai-examiner/vllm.env
+LoadCredential=api_key:/etc/ai-examiner/vllm-api-key
+ExecStart=/bin/bash /opt/ai-examiner/serve-vllm.sh
+Restart=always
+RestartSec=10
+TimeoutStopSec=45
+KillMode=control-group
+NoNewPrivileges=true
+PrivateTmp=true
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

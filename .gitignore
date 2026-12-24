@@ -38,3 +38,10 @@ eval/results/local-*.json
 eval/results/debug-*.json
 eval/results/ci-*.json
 .venv-speech/
+
+# Week 2 infrastructure secrets and local rehearsal data
+secrets/
+*.key
+*.pem
+*.dump
+evidence-local/

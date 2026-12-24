@@ -21,3 +21,5 @@ BASE=http://<spark-1 address>:8000 MODEL=Qwen/Qwen3-32B VLLM_API_KEY=<secret> \
   ./platform/serving/smoke_test.sh | tee platform/serving/smoke-output-2027-01-05.txt
 ```
 Then fill contract #3 (`contracts/examples/model_endpoints.v0.example.json`) with the real address and model.
+
+For the Week 2 managed service and model handoff, see [Spark 1 model serving](week2.md).

@@ -1,0 +1,5 @@
+services:
+  keycloak:
+    command: ["start-dev", "--import-realm"]
+    volumes:
+      - ${KEYCLOAK_REALM_FILE:?Set path to Student 4's realm file}:/opt/keycloak/data/import/ai-examiner-realm.json:ro
