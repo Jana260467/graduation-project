@@ -4,6 +4,8 @@ An Arabic voice AI oral examiner, piloted on **AI201 – Introduction to Artific
 The examiner asks one question per turn by voice (Arabic, MSA or Egyptian), listens to the student, and a grading
 council scores the answers with a rubric. Everything runs on two on-site NVIDIA DGX Sparks.
 
+**Week 1 report (Word / PDF):** [docs/week1-report.docx](docs/week1-report.docx) · [docs/week1-report.pdf](docs/week1-report.pdf)
+
 **Week 1 (3–6 Jan 2027):** every deliverable, where it lives and what is still to do on site →
 [docs/week1-deliverables.md](docs/week1-deliverables.md).
 
